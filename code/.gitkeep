@@ -1,1 +1,2885 @@
 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF5F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>海角解析 · 在线播放</title>
+<meta name="description" content="粘贴帖子pid，即可在线播放视频、浏览图集、一键下载。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="海角解析">
+<meta property="og:title" content="海角解析 · 在线播放">
+<meta property="og:description" content="粘贴帖子pid，即可在线播放视频、浏览图集、一键下载。登录后每天免费5次。">
+<meta property="og:image" content="https://haijiaotool.cc/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="海角解析 · 在线播放">
+<meta name="twitter:description" content="粘贴帖子pid，即可在线播放视频、浏览图集、一键下载。">
+<meta name="twitter:image" content="https://haijiaotool.cc/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F43F5E'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='12' font-family='system-ui' font-weight='800' fill='%2306121f'%3E%E6%B5%B7%E8%A7%92%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#FFF5F7; --card:#ffffff; --card2:#FDF2F4; --line:#FCE7EB;
+    --text:#171a21; --dim:#5d6678; --dim2:#8a93a6;
+    --acc:#F43F5E; --acc2:#FB7185; --gold:#c4921a;
+    --r:20px; --r-sm:12px;
+    --shadow:0 12px 32px rgba(244,63,94,.08);
+    --safe:env(safe-area-inset-bottom);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    min-height:100vh;padding-bottom:calc(88px + var(--safe));overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  main#app{min-height:58vh}
+
+  .top{position:sticky;top:0;z-index:30;backdrop-filter:saturate(180%) blur(18px);
+       background:rgba(255,255,255,.82);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:.2px;font-size:15.5px}
+  .logo{width:30px;height:30px;border-radius:9px;background:var(--acc);
+        display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;
+        box-shadow:0 6px 18px rgba(244,63,94,.28)}
+  .brand small{display:block;font-size:10.5px;font-weight:500;color:var(--dim2);letter-spacing:.8px;margin-top:-1px}
+  .freebadge{font-size:11px;font-weight:700;color:#F43F5E;background:#FFF1F2;border:1px solid #FECDD3;padding:3px 9px;border-radius:999px}
+  .nav{margin-left:auto;display:flex;gap:4px}
+  .nav a{padding:7px 12px;border-radius:999px;color:var(--dim);font-size:13.5px;transition:.15s}
+  .nav a:hover,.nav a.on{color:var(--text);background:#FFF1F2}
+  .dbg{font-size:11px;padding:2px 8px;border-radius:999px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+
+  .notice{display:none;margin:14px 0 0;padding:10px 14px;border-radius:14px;
+          background:#FFF1F2;
+          border:1px solid rgba(244,63,94,.18);color:#9F1239;font-size:13px;
+          align-items:center;gap:10px}
+  .notice.show{display:flex}
+  .notice .txt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .maint{display:none;margin:14px 0 0;padding:11px 14px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13.5px}
+  .maint.show{display:block}
+  .notice .dots{display:flex;gap:5px;flex:none}
+  .notice .dots i{width:6px;height:6px;border-radius:50%;background:#c5d4ea;display:block;cursor:pointer}
+  .notice .dots i.on{background:var(--acc);box-shadow:0 0 8px rgba(244,63,94,.4)}
+
+  .hero{padding:36px 20px 30px;margin:16px 0 0;text-align:center;
+        background:linear-gradient(180deg,#FFE4E6 0%,#FFF1F2 58%,#FFF5F7 100%);
+        border:1px solid #FECDD3;border-radius:24px;box-shadow:0 20px 50px rgba(244,63,94,.10)}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+           color:#F43F5E;background:#FFF1F2;border:1px solid #FECDD3;
+           padding:5px 12px;border-radius:999px;margin-bottom:16px}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:#16a34a;box-shadow:0 0 8px #86efac}
+  .hero h1{margin:0 0 10px;font-size:44px;line-height:1.2;letter-spacing:-.5px;font-weight:800}
+  .hero h1 em{font-style:normal;color:#F43F5E}
+  .hero p{margin:0 auto;color:var(--dim);font-size:15px;max-width:460px}
+  .search{margin:26px auto 0;max-width:680px}
+  .sbox{display:flex;gap:8px;background:#fff;border:1px solid var(--line);
+        border-radius:18px;padding:8px;box-shadow:var(--shadow)}
+  .sbox:focus-within{border-color:#FDA4AF;box-shadow:0 0 0 4px rgba(244,63,94,.12),var(--shadow)}
+  .sbox input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--text);font-size:16px;padding:16px 10px 16px 14px}
+  .sbox input::placeholder{color:var(--dim2)}
+  .btn{background:#F43F5E;color:#fff;border:0;border-radius:14px;
+       padding:0 22px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .12s,filter .12s}
+  .btn:hover{filter:brightness(1.05)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .btn.g{background:#fff;color:var(--dim);border:1px solid var(--line);font-weight:500;padding:8px 13px;font-size:13px}
+  .btn.g:hover{color:var(--text);border-color:#F3C2CC;background:#FFF8F9}
+  .ex{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+  .ex span{font-size:12.5px;color:var(--dim2)}
+  .ex b{font-weight:500;color:var(--dim);cursor:pointer;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff}
+  .ex b:hover{color:var(--text);border-color:#b9c6d8}
+
+  .hint{margin-top:12px;font-size:12.5px;color:var(--dim2)}
+  .vstats{display:flex;gap:18px;justify-content:center;margin:2px 0 14px;color:var(--dim);font-size:12.5px}
+  .vstats b{color:var(--text);font-weight:700;margin-left:4px}
+  .hint a{color:#F43F5E;cursor:pointer}
+  .hsteps{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+         margin:32px 0 6px;padding:4px 20px 8px;box-shadow:0 4px 14px rgba(23,32,50,.04);text-align:left}
+  .home-2col{display:flex;flex-direction:column;margin:0}
+  .home-hero{display:block;order:2;margin:26px 0 6px}
+  .home-hero .hsteps{margin:0}
+  .home-main{order:1}
+  .txtad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+  .txtad a{display:flex;align-items:center;justify-content:center;min-height:38px;padding:6px 4px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px rgba(244,63,94,.05);font-size:13px;font-weight:700;text-decoration:none;text-align:center}
+  .txtad a:hover{text-decoration:underline}
+  .txtad a:nth-child(5n+1){color:#dc2626}
+  .txtad a:nth-child(5n+2){color:#F43F5E}
+  .txtad a:nth-child(5n+3){color:#16a34a}
+  .txtad a:nth-child(5n+4){color:#6366F1}
+  .txtad a:nth-child(5n+5){color:#7c3aed}
+  [data-theme="dark"] .txtad a:nth-child(5n+1){color:#f87171}
+  [data-theme="dark"] .txtad a:nth-child(5n+2){color:#FDA4AF}
+  [data-theme="dark"] .txtad a:nth-child(5n+3){color:#4ade80}
+  [data-theme="dark"] .txtad a:nth-child(5n+4){color:#C4B5FD}
+  [data-theme="dark"] .txtad a:nth-child(5n+5){color:#c084fc}
+  @media (max-width:760px){.txtad{grid-template-columns:repeat(3,1fr)}}
+  .home-main{min-width:0}
+  .hsteps .cap{font-size:12px;letter-spacing:.14em;color:#F43F5E;font-weight:700;padding:16px 0 0}
+  .hsteps .stt{font-size:19px;font-weight:750;margin:2px 0 4px}
+  .hsteps .hst{display:flex;gap:14px;align-items:flex-start;padding:15px 0}
+  .hsteps .hst + .hst{border-top:1px solid var(--line)}
+  .hsteps .hnum{flex:none;width:28px;height:28px;border-radius:50%;background:#F43F5E;color:#fff;
+              display:grid;place-items:center;font-size:13.5px;font-weight:700;margin-top:2px}
+  .hsteps h4{margin:0 0 3px;font-size:14.5px;font-weight:650}
+  .hsteps p{margin:0;color:var(--dim);font-size:13px;line-height:1.6}
+  .hsteps .gsub{margin:0 0 2px;color:var(--dim);font-size:13px;line-height:1.6}
+  .hsteps .gsec-t{margin:14px 0 0;font-size:14.5px;font-weight:700}
+  .hsteps details.gsec{background:transparent;border:0;border-radius:0;margin:12px 0 0;overflow:visible}
+  .hsteps details.gsec > summary{display:flex;align-items:center;gap:4px;cursor:pointer;padding:10px 0 0;font-size:14.5px;font-weight:700;list-style:none}
+  .hsteps details.gsec > summary:before{content:"›";display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin-right:0;border-radius:0;background:transparent;border:0;color:var(--dim);font-size:16px;font-weight:700;vertical-align:0}
+  .hsteps details.gsec[open ] > summary{border-bottom:0}
+  .hsteps details.gsec[open ] > summary:before{transform:rotate(90deg)}
+  .hsteps details.gsec .steps{margin-top:10px}
+  .hsteps .step{padding:12px 12px 12px 44px}
+  .hsteps .step:before{left:10px;top:12px;width:24px;height:24px;font-size:12px;border-radius:8px}
+  .hsteps .more{margin:14px 0 8px;font-size:13px;color:var(--dim)}
+  .hsteps .more a{color:#F43F5E}
+  [data-theme="dark"] .hsteps .more a{color:#FDA4AF}
+  .sech{display:flex;align-items:flex-end;gap:12px;margin:34px 0 14px}
+  .sech h2{margin:0;font-size:17px;font-weight:700;letter-spacing:-.2px}
+  .sech p{margin:2px 0 0;color:var(--dim);font-size:13px}
+  .sech a{margin-left:auto;font-size:12.5px;color:var(--acc);font-weight:600;white-space:nowrap}
+  .faq{margin:34px 0 6px}
+  .faq h2{margin:0 0 14px;font-size:17px;font-weight:700}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+  .faq summary{cursor:pointer;padding:13px 16px;font-size:14px;font-weight:650;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq details p{margin:0;padding:0 16px 14px;color:var(--dim);font-size:13.5px;line-height:1.65}
+  .faq .more{margin-top:10px;font-size:13px;color:var(--dim)}
+  .faq .more a{color:#F43F5E}
+
+  h2.sec{display:flex;align-items:center;gap:10px;font-size:16px;margin:34px 0 14px;font-weight:680}
+  h2.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  h2.sec a{font-size:12.5px;color:var(--dim);font-weight:400}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;
+        box-shadow:0 4px 16px rgba(244,63,94,.06);
+        transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-3px);border-color:#FECDD3;box-shadow:0 16px 36px rgba(244,63,94,.12)}
+  .card .cv{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#FFE4E6,#FECDD3);overflow:hidden}
+  .card .cv img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s,transform .4s}
+  .card:hover .cv img.in{transform:scale(1.05)}
+  .card .cv img.in{opacity:1}
+  .card .cv .ph{position:absolute;inset:0;display:grid;place-items:center;color:#E5A3B0;font-size:26px}
+  .card .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.18);
+              opacity:0;transition:.18s}
+  .card:hover .play{opacity:1}
+  .card .play span{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.95);color:#081018;
+                   display:grid;place-items:center;font-size:14px;padding-left:2px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+  .card .tag{position:absolute;left:8px;top:8px;font-size:11px;padding:2px 8px;border-radius:999px;
+             background:rgba(255,255,255,.9);color:#9F1239;border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(8px)}
+  .card .tag.pay{color:#9a6700;border-color:#fde68a;background:rgba(255,251,235,.92)}
+  .card .bd{padding:11px 12px 12px}
+  .card .tt{font-size:13.5px;line-height:1.45;height:2.9em;overflow:hidden;color:#1f2937;word-break:break-word}
+  .card .mt{margin-top:7px;font-size:11.5px;color:var(--dim2);display:flex;gap:8px;overflow:hidden;white-space:nowrap}
+  .card .bd:after{content:"去看看 →";display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--acc)}
+
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;margin:20px 0 12px;cursor:pointer}
+  .back:hover{color:var(--text)}
+  .head h1{margin:0 0 8px;font-size:22px;line-height:1.4;font-weight:700;word-break:break-word;letter-spacing:-.3px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+  .chip{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--dim);border:1px solid var(--line)}
+  .chip.tab{cursor:pointer}
+  .chip.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .alist{display:flex;flex-direction:column;gap:10px}
+  .arow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+  .arank{width:26px;text-align:center;font-weight:800;font-size:16px;color:var(--dim);flex:none}
+  .arank.top{color:#e8590c}
+  .aav{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;flex:none}
+  .ainfo{flex:1;min-width:0}
+  .aname{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aname .bdg{font-size:11px;font-weight:600;color:#b54708;background:#fffaeb;border:1px solid #fedf89;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+  .aname .bdg.vip{color:#E11D48;background:#FFF1F2;border-color:#FECDD3}
+  .amet{font-size:12px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ascore{text-align:right;flex:none}
+  .ascore b{display:block;font-size:16px;color:#e8590c}
+  .ascore span{font-size:11px;color:var(--dim2)}
+  .asec{margin:14px 0 4px}
+  .ahead{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px}
+  .ahead h2{font-size:17px;margin:0;font-weight:700}
+  .ahead a{font-size:13px;color:var(--acc);text-decoration:none}
+  .astrip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+  .astrip::-webkit-scrollbar{display:none}
+  .acard{flex:0 0 112px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;text-align:center;cursor:pointer}
+  .acard .aav{margin:0 auto 8px}
+  .acard .aname{font-size:13px}
+  .acard .amet{font-size:11px}
+  .arank2{font-size:11px;color:#e8590c;font-weight:700;margin-bottom:6px}
+  .chip.ok{color:#067647;border-color:#abefc6;background:#ecfdf3}
+  .chip.warn{color:#b54708;border-color:#fedf89;background:#fffaeb}
+  .chip.acc{color:#E11D48;border-color:#FECDD3;background:#FFF1F2}
+
+  .vid{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:16px;box-shadow:var(--shadow)}
+  .vwrap{position:relative;background:#000;line-height:0}
+  .vwrap .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.42);cursor:pointer;line-height:1.4}
+  .vwrap .vplay b{font-size:14px;color:#fff;background:rgba(225,29,72,.94);padding:11px 20px;border-radius:999px;font-weight:600}
+  .vwrap .vplay small{display:block;text-align:center;color:#fff;opacity:.75;font-size:12px;margin-top:8px}
+  .vbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
+  .vbar .sp{margin-left:auto;display:flex;gap:6px}
+  video{width:100%;display:block;background:#000;max-height:72vh;object-fit:contain}
+  .vft{display:flex;gap:8px;padding:11px 16px;flex-wrap:wrap;align-items:center}
+  .vft .hintline{color:var(--dim2);font-size:12px;margin-left:auto}
+
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px;margin-top:14px}
+  .gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:var(--card2);cursor:zoom-in;aspect-ratio:3/4}
+  .gal img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s,transform .3s}
+  .gal figure:hover img.in{transform:scale(1.04)}
+  .gal img.in{opacity:1}
+  .gal .sk{position:absolute;inset:0;background:linear-gradient(100deg,#FDF2F4 30%,#FFE4E6 50%,#FDF2F4 70%);
+           background-size:200% 100%;animation:sh 1.2s linear infinite}
+  @keyframes sh{to{background-position:-200% 0}}
+
+  .empty{text-align:center;color:var(--dim);padding:56px 14px;font-size:14px}
+  .empty i{font-style:normal;display:block;font-size:32px;margin-bottom:10px;opacity:.55}
+  .err{background:#fef3f2;border:1px solid #fecdca;color:#b42318;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:13.5px;display:none}
+  .err.show{display:block}
+  .load{display:none;align-items:center;justify-content:center;gap:10px;color:var(--dim);font-size:13.5px;padding:40px 0}
+  .load.show{display:flex}
+  .sp1{width:16px;height:16px;border:2px solid #FECDD3;border-top-color:var(--acc);border-radius:50%;animation:s1 .85s linear infinite}
+  @keyframes s1{to{transform:rotate(360deg)}}
+
+  .steps{counter-reset:s;display:grid;gap:10px;margin-top:6px}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 16px 58px}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:10px;
+               background:#FFF1F2;border:1px solid #FECDD3;
+               color:#F43F5E;font-size:13px;font-weight:700;display:grid;place-items:center}
+  .step h4{margin:0 0 4px;font-size:14.5px}
+  .step p{margin:0;color:var(--dim);font-size:13.5px}
+  .kbd{font:12px/1.5 ui-monospace,Menlo,monospace;background:#FFF8F9;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#364152}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:8px;overflow:hidden}
+  details summary{cursor:pointer;padding:13px 16px;font-size:13.5px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary:before{content:"?";display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;
+                         border-radius:50%;background:#FFF1F2;color:#F43F5E;font-size:11px;vertical-align:1px}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details .ans{padding:13px 16px;color:var(--dim);font-size:13.5px}
+
+  .lb{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.88);display:none;align-items:center;justify-content:center;padding:20px}
+  .lb.show{display:flex}
+  .lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .lb .x{position:absolute;top:14px;right:18px;font-size:26px;color:#FFE4E6;cursor:pointer;line-height:1}
+  .lb .pv,.lb .nx{position:absolute;top:50%;transform:translateY(-50%);font-size:34px;color:#cbd5e1;cursor:pointer;padding:10px;user-select:none}
+  .lb .pv{left:8px}.lb .nx{right:8px}
+  .toast{position:fixed;left:50%;bottom:calc(92px + var(--safe));transform:translate(-50%,16px);background:#171a21;color:#fff;
+         border:0;padding:9px 16px;border-radius:12px;font-size:13.5px;opacity:0;transition:.2s;pointer-events:none;z-index:70}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .qchip{margin-top:14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#9F1239;
+         background:#FFF1F2;border:1px solid #FECDD3;border-radius:999px;padding:6px 12px}
+  .qchip b{color:#E11D48;font-weight:700;cursor:pointer}
+  .qchip.warn{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+  .qchip.warn b{color:#c2410c}
+  .qchip.vip{background:#fffbeb;border-color:#fde68a;color:#92400e}
+  .qchip.vip b{color:#b45309}
+  .userbtn{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:999px;
+           background:#FFF1F2;color:#9F1239;font-size:13px;font-weight:650;white-space:nowrap;border:1px solid #FECDD3}
+  .userbtn.out{padding:6px 14px;background:var(--acc);color:#fff;border:0}
+  .userbtn .av{width:24px;height:24px;font-size:11px;border-radius:50%}
+  .userbtn.vip{background:#fffbeb;color:#92400e;border-color:#fde68a}
+
+  .av{display:grid;place-items:center;flex:none;border-radius:50%;overflow:hidden;font-weight:750;color:#fff;
+      background:linear-gradient(135deg,var(--acc),var(--acc2))}
+  .av img{width:100%;height:100%;object-fit:cover}
+
+  /* 登录 / 注册 */
+  .auth{display:grid;grid-template-columns:1.05fr 1fr;gap:0;max-width:880px;margin:24px auto 8px;background:#fff;
+        border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(23,32,50,.1)}
+  .auth .pitch{padding:34px 32px;color:#fff;position:relative;
+        background:radial-gradient(420px 260px at 0 0,rgba(255,255,255,.18),transparent 70%),linear-gradient(150deg,#E11D48,#F43F5E 70%,#FB7185)}
+  .auth .pitch h2{margin:0 0 8px;font-size:24px;letter-spacing:-.3px}
+  .auth .pitch p{margin:0 0 22px;color:rgba(255,255,255,.82);font-size:14px}
+  .auth .pitch ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .auth .pitch li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:rgba(255,255,255,.92)}
+  .auth .pitch li i{font-style:normal;flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+        background:rgba(255,255,255,.18);font-size:13px}
+  .auth .pitch .free{margin-top:24px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.14);font-size:12.5px;color:#fff}
+  .auth .form{padding:30px 30px 26px}
+  .seg{display:flex;background:#f1f4f9;border-radius:12px;padding:4px;margin-bottom:18px}
+  .seg button{flex:1;border:0;background:transparent;padding:9px 0;border-radius:9px;font-size:14px;color:var(--dim);cursor:pointer;font-weight:600}
+  .seg button.on{background:#fff;color:var(--text);box-shadow:0 2px 8px rgba(23,32,50,.08)}
+  .fld{display:block;margin-bottom:12px}
+  .fld span{display:block;font-size:12.5px;color:var(--dim);margin-bottom:6px}
+  .fld input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;background:#FFFBFC;color:var(--text);outline:none}
+  .fld input:focus{border-color:#FDA4AF;background:#fff;box-shadow:0 0 0 4px rgba(244,63,94,.12)}
+  .btn.w{width:100%;padding:12px 0}
+  .ferr{color:#b42318;font-size:13px;min-height:18px;margin-top:8px}
+  .or{display:flex;align-items:center;gap:10px;color:var(--dim2);font-size:12px;margin:18px 0 12px}
+  .or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+  .oauth{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .oauth a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:13px 6px 11px;
+           border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:12px;font-weight:650}
+  .oauth a:hover{background:#FFF8F9;border-color:#F3C2CC;box-shadow:0 6px 16px rgba(23,32,50,.06)}
+  .oauth a svg{width:22px;height:22px;display:block}
+  .fnote{font-size:12px;color:var(--dim2);margin-top:14px;text-align:center}
+  .fnote button{background:none;border:0;color:var(--acc);font-size:12px;cursor:pointer;padding:0}
+  .codes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;font:13px ui-monospace,Menlo,monospace}
+  .codes b{display:block;padding:8px;border-radius:10px;background:#FFF8F9;border:1px dashed var(--line);text-align:center}
+  .help{margin-top:14px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:13.5px;color:var(--dim)}
+  .help a{color:var(--acc)}
+
+  /* 用户信息 */
+  .prof{display:flex;align-items:center;gap:18px;padding:24px;border-radius:22px;margin-top:18px;color:#fff;
+        background:radial-gradient(520px 260px at 100% 0,rgba(255,255,255,.16),transparent 70%),linear-gradient(135deg,#E11D48,#F43F5E)}
+  .prof.vip{background:radial-gradient(520px 260px at 100% 0,rgba(255,255,255,.22),transparent 70%),linear-gradient(135deg,#b7791f,#e0a63a 55%,#c2410c)}
+  .prof .av{width:64px;height:64px;font-size:24px;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5)}
+  .prof h1{margin:0;font-size:22px;letter-spacing:-.3px}
+  .prof .sub{font-size:13px;color:rgba(255,255,255,.82);margin-top:3px}
+  .prof .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .prof .tags span{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
+  .prof .grow{flex:1;min-width:0}
+  .prof .out{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .kpi .k{font-size:12px;color:var(--dim2)}
+  .kpi .v{font-size:21px;font-weight:740;margin-top:3px;letter-spacing:-.3px}
+  .kpi .s{font-size:12px;color:var(--dim2);margin-top:2px}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .pcard h3{margin:0 0 12px;font-size:15px}
+  .pcard .line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0f2f6;font-size:13.5px}
+  .pcard .line:last-child{border-bottom:0}
+  .pcard .line span{color:var(--dim)}
+  .inl{display:flex;gap:8px;margin-top:8px}
+  .inl input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:14px;background:#FFFBFC;outline:none}
+  .inl input:focus{border-color:#FDA4AF;background:#fff}
+  .plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:4px}
+  .plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;box-shadow:0 4px 16px rgba(244,63,94,.05)}
+  .plan.hot{border-color:#F43F5E;box-shadow:0 14px 36px rgba(244,63,94,.16)}
+  .plan .ribbon{position:absolute;top:14px;right:14px;font-size:11px;padding:2px 9px;border-radius:999px;background:#FFF1F2;color:#BE123C;font-weight:650}
+  .plan b{font-size:15px}
+  .plan .price{font-size:34px;font-weight:800;letter-spacing:-.6px;margin:8px 0 2px}
+  .plan .price small{font-size:13px;font-weight:500;color:var(--dim)}
+  .plan .per{font-size:12px;color:var(--dim2)}
+  .plan p{color:var(--dim);font-size:13px;margin:10px 0 14px;flex:1}
+  .plan p:before{content:"✓ ";color:#F43F5E;font-weight:800}
+  .plan .acts{display:grid;gap:7px}
+  /* 商城 #/store */
+  .store-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E11D48;font-weight:700;margin:22px 0 6px}
+  .store-hero h1{margin:0 0 6px;font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-.3px}
+  .store-hero p{margin:0 0 16px;color:var(--dim);font-size:14px}
+  .store-user{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 4px 16px rgba(244,63,94,.05)}
+  .store-user .grow{flex:1;min-width:0}
+  .store-user h2{margin:0 0 2px;font-size:16px;font-weight:750}
+  .store-user .sub{font-size:12.5px;color:var(--dim)}
+  .store-user .tags{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .store-user .tags span{font-size:11.5px;font-weight:650;color:#BE123C;background:#FFF1F2;border:1px solid #FECDD3;padding:2px 9px;border-radius:999px}
+  .store-user .left{text-align:right;flex:none}
+  .store-user .left .k{font-size:11.5px;color:var(--dim2)}
+  .store-user .left .v{font-size:17px;font-weight:800;margin-top:1px}
+  .store-note{font-size:12px;color:var(--dim2);margin:8px 2px 0}
+  .store-tabs{display:flex;gap:4px;background:#FFF1F2;border:1px solid #FECDD3;border-radius:999px;padding:4px;margin:20px 0 14px}
+  .store-tab{flex:1;border:0;background:transparent;color:var(--dim);font-size:13.5px;font-weight:650;padding:9px 0;border-radius:999px;cursor:pointer}
+  .store-tab.on{background:#fff;color:#E11D48;box-shadow:0 2px 8px rgba(244,63,94,.12)}
+  .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .store-grid.one{grid-template-columns:minmax(0,340px)}
+  .store-grid .plan.wide{grid-column:1/-1}
+  .store-grid .perday{position:absolute;top:14px;right:14px;font-size:11.5px;color:var(--dim2);font-weight:600}
+  .store-grid .perday b{color:#E11D48}
+  .store-grid .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .store-grid .badges span{font-size:11px;font-weight:700;color:#BE123C;background:#FFF1F2;border:1px solid #FECDD3;padding:2px 8px;border-radius:999px}
+  .store-grid .plan.perm{background:linear-gradient(180deg,#FFF1F2,#fff);border-color:#FECDD3}
+  .perks{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:7px;flex:1}
+  .perks li{font-size:13px;color:var(--dim);padding-left:20px;position:relative;line-height:1.5}
+  .perks li:before{content:"✓";position:absolute;left:0;top:0;color:#F43F5E;font-weight:800}
+  .store-buy{width:100%;padding:12px 0;font-size:14.5px;border-radius:12px}
+  .store-buy.soft{background:#FFF1F2;color:#E11D48}
+  .store-buy.soft:hover{background:#FFE4E6}
+  .store-buy.hot{background:linear-gradient(135deg,#F43F5E,#E11D48);color:#fff;box-shadow:0 8px 20px rgba(244,63,94,.3)}
+  .store-buy.hot:hover{filter:brightness(1.06)}
+  .store-note-c{font-size:12px;color:var(--dim2);text-align:center;margin:10px 0 0}
+  .store-trust{display:flex;justify-content:center;gap:22px;margin:26px 0 8px;color:var(--dim);font-size:12.5px;font-weight:600;flex-wrap:wrap}
+  .store-trust span:before{content:"✓ ";color:#F43F5E;font-weight:800}
+  @media (max-width:560px){.store-grid{grid-template-columns:1fr}.store-grid.one{grid-template-columns:1fr}}
+  .olist{display:grid;gap:8px}
+  .orow{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:13.5px}
+  .orow .grow{flex:1;min-width:0}
+  .orow small{display:block;color:var(--dim2);font-size:12px}
+  .st{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+  .st.paid{color:#067647;border-color:#abefc6;background:#ecfdf3}
+  .st.pending{color:#b54708;border-color:#fedf89;background:#fffaeb}
+  .st.rejected{color:#b42318;border-color:#fecdca;background:#fef3f2}
+  .paybox{margin-top:14px;padding:16px 18px;border-radius:16px;border:1px solid #fedf89;background:#fffaeb}
+  .paybox h3{margin:0 0 6px;font-size:15px}
+  .paybox pre{white-space:pre-wrap;font:inherit;font-size:13.5px;color:#7a2e0e;margin:8px 0}
+  @media (max-width:760px){
+    .auth{grid-template-columns:1fr;margin-top:12px}
+    .auth .pitch{padding:24px 22px}
+    .auth .form{padding:22px}
+    .kpis{grid-template-columns:1fr 1fr}
+    .pgrid{grid-template-columns:1fr}
+    .prof{flex-wrap:wrap;padding:20px}
+  }
+
+  .sgate{position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px}
+  .sgate.show{display:flex}
+  .sgbox{width:min(440px,92vw);background:#fff;border-radius:24px;padding:26px 24px 20px;box-shadow:0 24px 60px rgba(15,23,42,.25);text-align:center}
+  .sgbox h3{margin:0 0 8px;font-size:20px}
+  .sgbox p{margin:0 0 14px;color:var(--dim);font-size:14px;line-height:1.6}
+  .popbody{margin:0 0 16px;color:var(--dim);font-size:14px;line-height:1.7;text-align:left;white-space:pre-line}
+  .sgbox p b{color:var(--text)}
+  .sglink{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FFF8F9;border:1px solid var(--line);
+          font:12px/1.45 ui-monospace,Menlo,monospace;color:#334155;word-break:break-all;text-align:left}
+  .sgstat{margin:0 0 14px;font-size:12.5px;color:var(--dim)}
+  .sgbtns{display:flex;gap:8px}
+  .sgbtns .btn{flex:1;padding:12px 10px}
+  .sgvip{margin:12px 0 2px;padding:11px 12px;border-radius:12px;font-size:13px;color:#7a2e0e;
+         background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a}
+  .sgvip a{color:#b45309;font-weight:700}
+  .sgx{margin-top:12px;background:none;border:0;color:var(--dim2);font-size:13px;cursor:pointer}
+  .sghint{min-height:18px;margin:10px 0 0;font-size:12.5px;color:#b42318}
+
+  footer{margin-top:56px;padding:28px 0 18px;border-top:1px solid var(--line);color:var(--dim2);font-size:12.5px}
+  .ft{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:24px;text-align:left;margin-bottom:22px}
+  .ft h5{margin:0 0 8px;color:var(--text);font-size:13px;font-weight:650}
+  .ft a,.ft p{display:block;color:var(--dim);margin:0 0 6px;font-size:13px}
+  .ft a:hover{color:var(--text)}
+  .copy{text-align:center;padding-top:14px;border-top:1px solid var(--line);color:var(--dim2)}
+  .copy a{color:var(--dim)}
+
+  .dbgbox{margin:0 16px 16px;background:#FFF8F9;border:1px dashed #F3C2CC;border-radius:12px;padding:12px 14px;font:12px/1.7 ui-monospace,Menlo,monospace;color:#475569}
+  .dbgbox b{color:#1e293b;font-weight:600}
+
+  .adgrid{display:grid;gap:8px;margin-top:16px}
+  .adcard{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,rgba(244,63,94,.06),rgba(107,92,255,.04));
+          border:1px solid #FECDD3;border-radius:16px;padding:12px 14px;cursor:default}
+  .adcard.go,.adline.go,.adnative.go{cursor:pointer}
+  .adcard:hover,.adline.go:hover,.adnative.go:hover{border-color:#FBCFD8}
+  .adcard img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+  .adcard .lbl,.adline .lbl,.adnative .lbl{font-size:10.5px;color:var(--dim2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;flex:none}
+  .adcard b{font-size:13.5px;font-weight:600}
+  .adcard p{margin:2px 0 0;color:var(--dim);font-size:12.5px}
+  .adtext{display:grid;gap:6px;margin-top:12px}
+  .adline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:#fff;
+          border:1px dashed #FBCFD8;border-radius:12px;padding:8px 12px;font-size:13.5px}
+  .adline b{font-weight:650}
+  .adline .desc{color:var(--dim);font-size:13px}
+  .adbar{margin:10px 0 0}
+  .adbar .adtext{margin-top:0}
+  .search .adtext,.search .adnative-list{margin-top:12px}
+  .adnative-list{display:grid;gap:8px}
+  .adnative{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1px solid var(--line);
+            border-radius:14px;padding:9px 12px 9px 10px;text-align:left;color:inherit;
+            box-shadow:0 4px 14px rgba(23,32,50,.04);transition:border-color .15s,box-shadow .15s}
+  .adnative.go:hover{box-shadow:0 8px 18px rgba(23,32,50,.07)}
+  .adnative .mark{width:34px;height:34px;border-radius:10px;flex:none;color:#fff;
+                  background:linear-gradient(135deg,#F43F5E,#FB7185);
+                  display:grid;place-items:center;font-size:13px;font-weight:800}
+  .adnative .copy{flex:1;min-width:0;text-align:left}
+  .adnative .copy b{display:block;font-size:13.5px;font-weight:650;line-height:1.3}
+  .adnative .copy em{display:block;font-style:normal;color:var(--dim);font-size:12px;margin-top:1px}
+  .adnative .host{flex:none;font-size:12.5px;color:#E11D48;font-weight:600}
+  .adlong-list{display:grid;gap:10px;margin-top:16px}
+  .search .adlong-list{margin-top:12px}
+  .adlong{display:block;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+          background:#FDF2F4;line-height:0}
+  .adlong.go{cursor:pointer}
+  .adlong img{width:100%;height:auto;max-height:180px;object-fit:cover;object-position:center;display:block}
+  .adlong .lbl{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92)}
+
+  .pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:28px 0 4px;color:var(--dim);font-size:13px}
+  .pager .pg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+  .pager .pg:hover{border-color:#F3C2CC;color:var(--text)}
+  .pager .pg[disabled]{opacity:.4;cursor:default}
+
+  .card .rm{position:absolute;right:7px;top:7px;width:24px;height:24px;border-radius:8px;border:1px solid rgba(255,255,255,.5);
+            background:rgba(255,255,255,.9);color:#64748b;font-size:13px;line-height:22px;text-align:center;cursor:pointer;z-index:2}
+  .card .rm:hover{color:#dc2626;border-color:#fecaca}
+  .adv{display:none;margin-top:9px}
+  .adv.open{display:block}
+
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;
+        padding:6px 6px calc(6px + var(--safe));background:rgba(255,255,255,.96);
+        backdrop-filter:blur(16px);border-top:1px solid var(--line);justify-content:space-around;gap:4px}
+  .bnav a{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;
+          color:var(--dim2);font-size:13px;font-weight:600;padding:10px 0;border-radius:12px;line-height:1}
+  .bnav a.on,.bnav a:active{color:#E11D48;background:#FFF1F2}
+  .bnav a b{font-size:16px;font-weight:500}
+  .dock{position:fixed;left:12px;right:12px;bottom:calc(58px + var(--safe));z-index:45;
+        display:flex;justify-content:flex-end;gap:8px;pointer-events:none}
+  .fab-cs,.fab-tg{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;
+          border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap}
+  .fab-cs{background:#F43F5E;color:#fff;box-shadow:0 8px 18px rgba(244,63,94,.28)}
+  .fab-cs:hover{filter:brightness(1.06)}
+  .fab-tg{background:#26A5E4;color:#fff;border:0;box-shadow:0 8px 18px rgba(38,165,228,.28);cursor:pointer;font-family:inherit}
+  .fab-tg:hover{filter:brightness(1.06)}
+
+  @media (min-width:721px){
+    body{padding-bottom:calc(88px + var(--safe))}
+    .toast{bottom:calc(92px + var(--safe))}
+  }
+  @media (max-width:720px){
+    .nav{display:none}
+    .userbtn{margin-left:auto}
+    .hero{padding:28px 16px 22px}
+    .hero h1{font-size:28px}
+    .hsteps{padding:2px 16px 6px}
+    .sech{flex-wrap:wrap}
+    .sech p{flex-basis:100%}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .top .wrap{height:54px}
+    body{padding-bottom:calc(72px + var(--safe))}
+    footer{margin-top:28px;padding:16px 0 6px}
+    .ft{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+    .ft > div{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:0}
+    .ft > div:first-child p:first-of-type{display:none}
+    .ft h5{margin:0;font-size:12px}
+    .ft a,.ft p{display:inline;margin:0;font-size:12.5px;line-height:1.8}
+    .copy{font-size:11.5px}
+    .dock{position:static;margin:10px 14px 0;justify-content:flex-start;pointer-events:auto}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 14px}
+  }
+  /* ---------- 深色模式 ---------- */
+  [data-theme="dark"]{
+    --bg:#0e1219; --card:#171d29; --card2:#202839; --line:#2b3448;
+    --text:#e8ecf3; --dim:#a9b2c4; --dim2:#7e879b;
+    --acc:#FB7185; --acc2:#F43F5E; --gold:#d9a441;
+    --shadow:0 12px 32px rgba(0,0,0,.4);
+  }
+  [data-theme="dark"] .top{background:rgba(14,18,25,.86)}
+  [data-theme="dark"] .nav a:hover,[data-theme="dark"] .nav a.on{background:#232c40}
+  [data-theme="dark"] .freebadge{background:#2B1219;color:#FDA4AF;border-color:#4A1D29}
+  [data-theme="dark"] .dbg{background:#2a2013;color:#f5b86e;border-color:#5a3d1c}
+  [data-theme="dark"] .notice{background:#2B1219;color:#FDA4AF;border-color:rgba(244,63,94,.25)}
+  [data-theme="dark"] .maint{background:#2a2013;color:#f5b86e;border-color:#5a3d1c}
+  [data-theme="dark"] .eyebrow{background:#2B1219;color:#FDA4AF;border-color:#4A1D29}
+  [data-theme="dark"] .hero h1 em{color:#FDA4AF}
+  [data-theme="dark"] .hero{background:linear-gradient(180deg,#33121C,#1E1114);border-color:#3d1a22;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  [data-theme="dark"] .bnav a.on,[data-theme="dark"] .bnav a:active{color:#FB7185;background:#2B1219}
+  [data-theme="dark"] .sbox{background:var(--card)}
+  [data-theme="dark"] .sbox:focus-within{border-color:#E11D48;box-shadow:0 0 0 4px rgba(244,63,94,.18),var(--shadow)}
+  [data-theme="dark"] .btn.g{background:var(--card)}
+  [data-theme="dark"] .btn.g:hover{background:#232c40;border-color:#3a4763;color:var(--text)}
+  [data-theme="dark"] .ex b{background:var(--card)}
+  [data-theme="dark"] .ex b:hover{border-color:#3a4763}
+  [data-theme="dark"] .hint a,[data-theme="dark"] .faq .more a{color:#FDA4AF}
+  [data-theme="dark"] .hsteps .cap{color:#FDA4AF}
+  [data-theme="dark"] .card:hover{border-color:#3a4763;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+  [data-theme="dark"] .card .cv{background:linear-gradient(135deg,#1c2436,#232c40)}
+  [data-theme="dark"] .card .cv .ph{color:#5a6a86}
+  [data-theme="dark"] .card .tt{color:var(--text)}
+  [data-theme="dark"] .chip.ok{color:#6ee7a0;border-color:#1f5c38;background:#0f2a1c}
+  [data-theme="dark"] .chip.warn{color:#f5b86e;border-color:#5a3d1c;background:#2a2013}
+  [data-theme="dark"] .chip.acc{color:#FDA4AF;border-color:#4A1D29;background:#2B1219}
+  [data-theme="dark"] .arank.top,[data-theme="dark"] .ascore b,[data-theme="dark"] .arank2{color:#ff8a4c}
+  [data-theme="dark"] .aname .bdg{color:#f5b86e;background:#2a2013;border-color:#5a3d1c}
+  [data-theme="dark"] .aname .bdg.vip{color:#FDA4AF;background:#2B1219;border-color:#4A1D29}
+  [data-theme="dark"] .gal .sk{background:linear-gradient(100deg,#1c2436 30%,#2a3448 50%,#1c2436 70%)}
+  [data-theme="dark"] .err{background:#2a1414;border-color:#5a2320;color:#ff9a8a}
+  [data-theme="dark"] .ferr,[data-theme="dark"] .sghint{color:#ff9a8a}
+  [data-theme="dark"] .step:before,[data-theme="dark"] details summary:before{background:#2B1219;border-color:#4A1D29;color:#FDA4AF}
+  [data-theme="dark"] .kbd{background:#202839;color:#c3cede}
+  [data-theme="dark"] .qchip{background:#2B1219;color:#FDA4AF;border-color:#4A1D29}
+  [data-theme="dark"] .qchip b{color:#FDA4AF}
+  [data-theme="dark"] .qchip.warn{background:#2a2013;border-color:#5a3d1c;color:#f5b86e}
+  [data-theme="dark"] .qchip.warn b{color:#f5b86e}
+  [data-theme="dark"] .qchip.vip{background:#2a2113;border-color:#5a451a;color:#f5c86e}
+  [data-theme="dark"] .qchip.vip b{color:#f5c86e}
+  [data-theme="dark"] .userbtn{background:#2B1219;color:#FDA4AF;border-color:#4A1D29}
+  [data-theme="dark"] .userbtn.vip{background:#2a2113;color:#f5c86e;border-color:#5a451a}
+  [data-theme="dark"] .auth{background:var(--card)}
+  [data-theme="dark"] .seg{background:#101623}
+  [data-theme="dark"] .seg button.on{background:#2a3448;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  [data-theme="dark"] .fld input{background:#101623}
+  [data-theme="dark"] .fld input:focus{border-color:#E11D48;background:#141b2a}
+  [data-theme="dark"] .oauth a{background:var(--card)}
+  [data-theme="dark"] .oauth a:hover{background:#202839;border-color:#3a4763}
+  [data-theme="dark"] .help{background:var(--card)}
+  [data-theme="dark"] .kpi,[data-theme="dark"] .pcard,[data-theme="dark"] .plan,[data-theme="dark"] .orow{background:var(--card)}
+  [data-theme="dark"] .pcard .line{border-bottom-color:#232c40}
+  [data-theme="dark"] .inl input{background:#101623}
+  [data-theme="dark"] .inl input:focus{border-color:#E11D48;background:#141b2a}
+  [data-theme="dark"] .plan.hot{border-color:#5B1F2B;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+  [data-theme="dark"] .plan .ribbon{background:#2B1219;color:#FDA4AF}
+  [data-theme="dark"] .store-eyebrow{color:#FB7185}
+  [data-theme="dark"] .store-tabs{background:#2B1219;border-color:#4A1D29}
+  [data-theme="dark"] .store-tab.on{background:var(--card);color:#FB7185;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  [data-theme="dark"] .store-user .tags span,[data-theme="dark"] .store-grid .badges span{background:#2B1219;border-color:#4A1D29;color:#FDA4AF}
+  [data-theme="dark"] .store-grid .plan.perm{background:linear-gradient(180deg,#2B1219,var(--card));border-color:#4A1D29}
+  [data-theme="dark"] .store-grid .perday b{color:#FB7185}
+  [data-theme="dark"] .store-buy.soft{background:#2B1219;color:#FB7185}
+  [data-theme="dark"] .store-buy.soft:hover{background:#3a1620}
+  [data-theme="dark"] .st.paid{color:#6ee7a0;border-color:#1f5c38;background:#0f2a1c}
+  [data-theme="dark"] .st.pending{color:#f5b86e;border-color:#5a3d1c;background:#2a2013}
+  [data-theme="dark"] .st.rejected{color:#ff9a8a;border-color:#5a2320;background:#2a1414}
+  [data-theme="dark"] .paybox{background:#2a2013;border-color:#5a3d1c}
+  [data-theme="dark"] .paybox pre{color:#f5b86e}
+  [data-theme="dark"] .sgbox{background:var(--card)}
+  [data-theme="dark"] .sglink{background:#101623;color:#c3cede}
+  [data-theme="dark"] .sgvip{background:linear-gradient(135deg,#2a2013,#2a2113);border-color:#5a451a;color:#f5c86e}
+  [data-theme="dark"] .sgvip a{color:#f5c86e}
+  [data-theme="dark"] .adcard{border-color:#4A1D29}
+  [data-theme="dark"] .adcard:hover{border-color:#3a4763}
+  [data-theme="dark"] .adline{background:var(--card);border-color:#3a4763}
+  [data-theme="dark"] .adnative{background:var(--card)}
+  [data-theme="dark"] .adlong{background:#1c2436}
+  [data-theme="dark"] .pager .pg:hover{border-color:#3a4763}
+  [data-theme="dark"] .dbgbox{background:#101623;border-color:#2b3448;color:#9fb0cc}
+  [data-theme="dark"] .dbgbox b{color:#d6deee}
+  [data-theme="dark"] .bnav{background:rgba(14,18,25,.92)}
+  [data-theme="dark"] .sp1{border-color:#2b3448;border-top-color:var(--acc)}
+  .themebtn{margin-left:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--dim);font-size:16px;cursor:pointer;flex:none;line-height:1;padding:0}
+  .themebtn:hover{color:var(--text);border-color:#F3C2CC}
+</style>
+<script>try{if(/Telegram/i.test(navigator.userAgent)){var s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.async=true;document.head.appendChild(s);}}catch(e){}</script>
+<script>try{var __t=localStorage.getItem('hj_theme');if(!__t){__t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}if(__t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="#/">
+      <span class="logo">海角</span>
+      <span><span id="siteName">海角解析</span><small>ONLINE PLAYER</small></span>
+    </a>
+    <span class="freebadge">免费</span>
+    <span class="dbg" id="dbgBadge" style="display:none">DEBUG</span>
+    <a class="userbtn out" id="userBtn" href="#/login" data-nav="me">登录</a>
+    <button class="themebtn" id="themeBtn" title="切换深色 / 浅色" aria-label="切换主题">☾</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="maint" id="maint"></div>
+  <div class="notice" id="notice">
+    <span class="txt" id="noticeTxt"></span>
+    <span class="dots" id="noticeDots"></span>
+  </div>
+  <div class="adbar" id="adbar"></div>
+  <div class="err" id="err"></div>
+  <div class="load" id="load"><div class="sp1"></div><span>正在解析，请稍候…</span></div>
+  <main id="app"></main>
+  <footer>
+    <div class="ft">
+      <div>
+        <h5 id="ftName">海角解析</h5>
+        <p>粘贴帖子pid，即可在线播放视频、浏览图集、一键下载。</p>
+        <p id="footStats"></p>
+      </div>
+      <div>
+        <h5>导航</h5>
+        <a href="#/">首页</a>
+        <a href="#/rank">排行榜</a>
+        <a href="#/fav">我的收藏</a>
+        <a href="/#howto">使用教程</a>
+      </div>
+      <div>
+        <h5>服务</h5>
+        <a href="#/about">关于本站</a>
+        <a href="#/about">服务条款</a>
+        <span id="footOps"></span>
+      </div>
+    </div>
+    <div class="copy">内容版权归原作者所有 · <a href="#/about">免责声明</a></div>
+  </footer>
+</div>
+
+<a class="fab-cs" href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:calc(62px + var(--safe));z-index:45">在线客服</a>
+<nav class="bnav" id="bnav">
+  <a href="#/" data-nav="home"><b>⌂</b>首页</a>
+  <a href="#/rank" data-nav="rank"><b>☰</b>排行</a>
+  <a href="#/fav" data-nav="fav"><b>☆</b>收藏</a>
+  <a href="/" ><b>◉</b>门户</a>
+</nav>
+
+<div class="lb" id="lb">
+  <span class="x" id="lbx">×</span>
+  <span class="pv" id="lbp">‹</span>
+  <img id="lbi" alt="">
+  <span class="nx" id="lbn">›</span>
+</div>
+<div class="toast" id="toast"></div>
+<div class="sgate" id="sgate">
+  <div class="sgbox">
+    <h3 id="sgTitle">邀请好友加次数</h3>
+    <p id="sgLead">每天公益 <b id="sgDaily">5</b> 次。好友打开邀请链接，并成功解析 1 次，你才能再得 <b id="sgBonus">10</b> 次。自己当前这个浏览器打开不算，已经解析过的人再点也不算。</p>
+    <div class="sghint" id="sgRef"></div>
+    <div class="sglink" id="sgLink"></div>
+    <div class="sgstat" id="sgStat"></div>
+    <div class="sgbtns">
+      <button class="btn" id="sgShare">发送邀请</button>
+      <button class="btn g" id="sgCopy">复制邀请链接</button>
+    </div>
+    <div class="sghint" id="sgHint"></div>
+    <div class="sgvip" id="sgVip" style="display:none"></div>
+    <button class="sgx" id="sgClose">先看看别的</button>
+  </div>
+</div>
+<div class="sgate" id="paygate">
+  <div class="sgbox">
+    <h3 id="payTitle">扫码支付</h3>
+    <p id="payInfo"></p>
+    <div style="padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px"><img id="payQR" alt="支付二维码" style="width:220px;height:220px;max-width:100%"></div>
+    <div class="sgstat" id="payStat"></div>
+    <div class="sgbtns">
+      <button class="btn" id="payJump">跳转支付</button>
+      <button class="btn g" id="payCheck">我已支付</button>
+    </div>
+    <button class="sgx" id="payClose">取消</button>
+  </div>
+</div>
+<div class="sgate" id="popgate">
+  <div class="sgbox">
+    <h3 id="popTitle">求个支持</h3>
+    <div class="popbody" id="popBody"></div>
+    <div class="sgbtns">
+      <button class="btn g" id="popFree">白嫖</button>
+      <button class="btn" id="popVip">开通会员</button>
+    </div>
+  </div>
+</div>
+
+<div class="sgate" id="tgBindGate">
+  <div class="sgbox">
+    <h3>绑定 Telegram</h3>
+    <p>把 Telegram 号绑到当前登录的网站账号上，机器人里就能直接看到会员，不用再找客服手动绑。</p>
+    <div id="tgBindBox"></div>
+    <button class="sgx" id="tgBindClose">关闭</button>
+  </div>
+</div>
+<script src="/hls.min.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const qs = new URLSearchParams(location.search);
+const DEBUG = qs.get('debug') === '1' || localStorage.getItem('hj_debug') === '1';
+if (qs.get('debug') === '1') localStorage.setItem('hj_debug', '1');
+/* 2026-12-03：原来只转 & < > "，而站内多处把链接塞进 onclick="...\'${esc(x)}\'..."，
+ * 单引号能把属性闭合掉（实测 window.open(\'x\');alert(1)// 成立）。一并转义单引号。 */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* 只放行 http(s)，挡掉 javascript: / data: 这类 href 注入 */
+const safeLink = (u) => (/^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '');
+const fmt = (s) => {
+  if (!s) return '—';
+  s = Math.round(s);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+  return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0');
+};
+const num = (n) => (n >= 10000 ? (n / 10000).toFixed(1) + '万' : String(n ?? ''));
+
+// 深色模式：切换按钮 + localStorage 记忆（首次跟随系统，head 里的小脚本已提前应用，避免闪烁）
+function paintThemeBtn() {
+  const b = $('#themeBtn');
+  if (b) b.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '☾';
+}
+function setTheme(t) {
+  if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  else document.documentElement.removeAttribute('data-theme');
+  try { localStorage.setItem('hj_theme', t); } catch (e) {}
+  paintThemeBtn();
+}
+(function () {
+  const b = $('#themeBtn');
+  if (b) b.onclick = () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  paintThemeBtn();
+})();
+
+// 图片直连上游 + 5 秒回退代理：先直连上游图站，5 秒内打不开或报错就换回本站代理
+function upstreamOf(proxy) {
+  try {
+    const u = new URL(proxy, location.origin);
+    const m = u.pathname.match(/^\/api\/img\/([A-Za-z0-9\-_]+={0,2})/);
+    if (!m) return null;
+    let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const up = atob(b64);
+    return /^https?:\/\//i.test(up) ? up : null;
+  } catch (e) { return null; }
+}
+function bindUpstreamImg(img) {
+  if (!img || img._upBound) return;
+  img._upBound = true;
+  const proxy = img.dataset.proxy || '';
+  const kind = img.dataset.kind || 'cover';
+  const fail = () => {
+    if (kind === 'gal') {
+      const sk = img.parentNode && img.parentNode.querySelector('.sk');
+      if (sk) sk.remove();
+      img.style.display = 'none';
+    } else {
+      img.remove();
+    }
+  };
+  const up = upstreamOf(proxy);
+  if (!up) {
+    img.addEventListener('error', fail, { once: true });
+    if (!img.getAttribute('src')) img.src = proxy;
+    return;
+  }
+  let done = false;
+  img.addEventListener('load', () => { done = true; });
+  img.addEventListener('error', () => {
+    if (done) return;
+    done = true;
+    fail();
+  });
+  // 封面直接走本站代理。先打图床时，图床连不上会空等 5 秒，进首页就像卡住。
+  const start = () => {
+    if (done || !img.isConnected) return;
+    img.src = proxy || up;
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((en) => { if (en.isIntersecting) { io.disconnect(); start(); } });
+    }, { rootMargin: '200px' });
+    io.observe(img);
+  } else {
+    start();
+  }
+}
+function bindProxyImgs(scope) {
+  const root = scope ? document.querySelector(scope) : document;
+  if (root) root.querySelectorAll('img[data-proxy]').forEach(bindUpstreamImg);
+}
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._i); t._i = setTimeout(() => t.classList.remove('show'), 1700);
+}
+function showErr(msg) { const e = $('#err'); e.textContent = msg; e.classList.toggle('show', !!msg); }
+const load = (on) => $('#load').classList.toggle('show', on);
+
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('hj_' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('hj_' + k, JSON.stringify(v)); } catch {} },
+};
+const FAV_MAX = 500;   // 收藏上限，需与 server.mjs 的 FAV_MAX 一致
+function mediaItem(d) {
+  const img = (d.images || []).find((it) => it && (it.url || typeof it === 'string'));
+  const cover = d.cover || (d.videos && d.videos[0] && d.videos[0].cover) || (img && (img.url || img)) || '';
+  return {
+    pid: d.pid,
+    title: d.title,
+    node: d.node,
+    type: d.paid || Number(d.type) === 1 ? 1 : 0,
+    views: d.viewCount ?? d.views,
+    cover: cover && String(cover).startsWith('/') ? cover : '',
+  };
+}
+function pushRecent(item) {
+  const list = store.get('recent', []).filter((x) => String(x.pid) !== String(item.pid));
+  list.unshift(item); store.set('recent', list.slice(0, 8));
+  syncLibrary();
+}
+function toggleFav(item) {
+  const list = store.get('fav', []);
+  const i = list.findIndex((x) => String(x.pid) === String(item.pid));
+  if (i >= 0) { list.splice(i, 1); store.set('fav', list); syncLibrary(); return false; }
+  list.unshift(item); store.set('fav', list.slice(0, FAV_MAX)); syncLibrary(); return true;
+}
+let libTimer = null;
+function syncLibrary() {
+  if (!USER) return;
+  clearTimeout(libTimer);
+  libTimer = setTimeout(() => {
+    fetch('/api/me/library', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ merge: true, recent: store.get('recent', []), fav: store.get('fav', []) }) }).catch(() => {});
+  }, 400);
+}
+function mergeLocalLibrary(remote) {
+  const mix = (a, b, max) => {
+    const out = []; const seen = new Set();
+    for (const x of [...(a || []), ...(b || [])]) {
+      const pid = String(x && x.pid || '');
+      if (!pid || seen.has(pid)) continue;
+      seen.add(pid); out.push(x);
+      if (out.length >= max) break;
+    }
+    return out;
+  };
+  const recent = mix(store.get('recent', []), remote.recent, 8);
+  const fav = mix(store.get('fav', []), remote.fav, FAV_MAX);
+  store.set('recent', recent);
+  store.set('fav', fav);
+  return { recent, fav };
+}
+async function pullLibrary() {
+  if (!USER) return;
+  try {
+    const j = await api('/api/me/library');
+    const merged = mergeLocalLibrary(j);
+    await api('/api/me/library', { method: 'POST', body: { merge: false, recent: merged.recent, fav: merged.fav } });
+  } catch {}
+}
+async function fillCovers(list, key, max) {
+  let missing = list.filter((t) => t && t.pid && !t.cover);
+  if (max) missing = missing.slice(0, max);   // 只补前 max 条，收藏上百条时不必一次全拉
+  if (!missing.length) return false;
+  let changed = false;
+  try {
+    for (let i = 0; i < missing.length; i += 24) {
+      const chunk = missing.slice(i, i + 24);
+      const j = await api('/api/covers?pids=' + chunk.map((t) => t.pid).join(','));
+      const map = j.covers || {};
+      for (const t of chunk) {
+        const c = map[t.pid] || map[String(t.pid)];
+        if (c) { t.cover = c; changed = true; }
+      }
+    }
+    if (changed) store.set(key, list);
+  } catch {}
+  return changed;
+}
+const isFav = (pid) => store.get('fav', []).some((x) => x.pid === pid);
+
+let CONFIG = { siteName: '海角解析', announcement: '', contact: '', stats: {}, auth: {}, plans: [], pay: {}, referral: {} };
+let QUOTA = { enabled: true, daily: 10, left: 10, bonus: 0, used: 0, shareBonus: 10, needShare: false };
+let USER = null;
+
+function injectHtml(html, parent) {
+  if (!html || !parent) return;
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  const frag = tpl.content;
+  [...frag.querySelectorAll('script')].forEach((old) => {
+    const s = document.createElement('script');
+    for (const a of old.attributes) s.setAttribute(a.name, a.value);
+    s.text = old.textContent;
+    old.replaceWith(s);
+  });
+  parent.appendChild(frag);
+}
+
+function applySiteCodes(codes) {
+  if (!codes || codes.enabled === false || window.__HJ_CODES__) return;
+  window.__HJ_CODES__ = true;
+  if (codes.css) {
+    const st = document.createElement('style');
+    st.setAttribute('data-site-code', 'css');
+    st.textContent = codes.css;
+    document.head.appendChild(st);
+  }
+  if (codes.baidu) {
+    window._hmt = window._hmt || [];
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(codes.baidu);
+    document.head.appendChild(s);
+  }
+  if (codes.gtag) {
+    const id = codes.gtag;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+    const i = document.createElement('script');
+    i.text = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config'," + JSON.stringify(id) + ');';
+    document.head.appendChild(i);
+  }
+  injectHtml(codes.head, document.head);
+  injectHtml(codes.body, document.body);
+}
+
+async function bootConfig() {
+  try {
+    CONFIG = await (await fetch('/api/app-config')).json();
+    try { QUOTA = Object.assign(QUOTA, await (await fetch('/api/quota')).json()); } catch {}
+    try { USER = (await (await fetch('/api/auth/me')).json()).user || null; } catch { USER = null; }
+    paintUser();
+    if (USER) pullLibrary();
+    await acceptInviteFromUrl();
+    applySiteCodes(CONFIG.codes);
+    const name = CONFIG.siteName || '海角解析';
+    $('#siteName').textContent = name;
+    $('#ftName').textContent = name;
+    document.title = name + ' · 在线播放';
+    const mt = $('#maint');
+    if (CONFIG.maintenance) {
+      mt.textContent = CONFIG.maintenanceMsg || '站点维护中，部分功能暂不可用';
+      mt.classList.add('show');
+    } else if (CONFIG.upstream && CONFIG.upstream.ok === false) {
+      mt.textContent = '源站暂时连不上，解析可能会失败，请稍后再试。';
+      mt.classList.add('show');
+    } else mt.classList.remove('show');
+    renderNotices(CONFIG.notices && CONFIG.notices.length ? CONFIG.notices : (CONFIG.announcement ? [CONFIG.announcement] : []));
+    const s = CONFIG.stats || {};
+    $('#footStats').textContent = s.resolve ? `已服务 ${s.resolve} 次解析 · 解码 ${s.img || 0} 张图 / ${s.seg || 0} 个片段` : '';
+    const ops = [];
+    if ((CONFIG.support && CONFIG.support.any) || CONFIG.contact) ops.push(`<a href="#/about">联系客服</a>`);
+    $('#footOps').innerHTML = ops.join('');
+    paintAdBar();
+    maybeShowPopup();
+  } catch {}
+}
+
+/* 首页弹窗：每个浏览器每个版本只展示一次 */
+function maybeShowPopup() {
+  const p = CONFIG.popup;
+  if (!p || !p.enabled || !p.body) return;
+  // 只在首页展示：直接打开帖子页（?pid 或 #/p/）不弹
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('pid') || qs.get('input')) return;
+  const h = location.hash;
+  if (h && h !== '#/' && h !== '#') return;
+  const key = 'hj_popup_v' + (p.ver || 1);
+  try { if (localStorage.getItem(key)) return; } catch {}
+  $('#popTitle').textContent = p.title || '求个支持';
+  $('#popBody').textContent = p.body;
+  $('#popFree').textContent = p.btnFree || '白嫖';
+  $('#popVip').textContent = p.btnVip || '开通会员';
+  $('#popgate').classList.add('show');
+  const done = () => {
+    try { localStorage.setItem(key, '1'); } catch {}
+    $('#popgate').classList.remove('show');
+  };
+  $('#popFree').onclick = done;
+  $('#popVip').onclick = () => { done(); location.hash = '#/me'; };
+}
+
+let noticeTimer = null;
+function renderNotices(list) {
+  if (!list || !list.length) return;
+  const box = $('#notice'), txt = $('#noticeTxt'), dots = $('#noticeDots');
+  box.classList.add('show');
+  let i = 0;
+  const paint = () => {
+    txt.textContent = list[i];
+    dots.innerHTML = list.length > 1 ? list.map((_, k) => `<i class="${k === i ? 'on' : ''}" data-n="${k}"></i>`).join('') : '';
+    dots.querySelectorAll('i').forEach((d) => d.onclick = () => { i = Number(d.dataset.n); paint(); restart(); });
+  };
+  const restart = () => { clearInterval(noticeTimer); if (list.length > 1) noticeTimer = setInterval(() => { i = (i + 1) % list.length; paint(); }, 6000); };
+  paint(); restart();
+  box.onmouseenter = () => clearInterval(noticeTimer);
+  box.onmouseleave = restart;
+}
+
+function adItems(name) {
+  return ((CONFIG.ads && CONFIG.ads[name]) || []).filter((a) => a && String(a.title || '').trim());
+}
+function adOpen(a) {
+  const link = safeLink(a.link);
+  return link ? `href="${esc(link)}" target="_blank" rel="noopener"` : '';
+}
+function adLongHtml(items) {
+  if (!items.length) return '';
+  return `<div class="adlong-list">${items.map((a) => {
+    const tag = a.link ? 'a' : 'div';
+    return `<${tag} class="adlong ${a.link ? 'go' : ''}" ${adOpen(a)}>
+      <span class="lbl">推广</span>
+      <img src="${esc(a.image)}" alt="${esc(a.title || '')}">
+    </${tag}>`;
+  }).join('')}</div>`;
+}
+function adNativeHtml(items) {
+  if (!items.length) return '';
+  return `<div class="adnative-list">${items.map((a) => {
+    const host = String(a.link || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    const mark = esc(String(a.title || '广').replace(/^扶摇.*/, '扶').slice(0, 1));
+    const tag = a.link ? 'a' : 'div';
+    return `<${tag} class="adnative ${a.link ? 'go' : ''}" ${adOpen(a)}>
+      <span class="lbl">推广</span>
+      <span class="mark">${mark}</span>
+      <span class="copy"><b>${esc(a.title)}</b>${a.text ? `<em>${esc(a.text)}</em>` : ''}</span>
+      ${host ? `<span class="host">${esc(host)}</span>` : ''}
+    </${tag}>`;
+  }).join('')}</div>`;
+}
+function adSlot(name, kind = 'card') {
+  const items = adItems(name);
+  if (!items.length) return '';
+  if (kind === 'text') {
+    return `<div class="adtext">${items.map((a) => `
+      <div class="adline ${a.link ? 'go' : ''}" ${safeLink(a.link) ? `data-go="${esc(safeLink(a.link))}"` : ''}>
+        <span class="lbl">推广</span>
+        <b>${esc(a.title)}</b>
+        ${a.text ? `<span class="desc">${esc(a.text)}</span>` : ''}
+      </div>`).join('')}</div>`;
+  }
+  if (kind === 'banner' || kind === 'native') {
+    const pics = items.filter((a) => a.image);
+    const texts = items.filter((a) => !a.image);
+    return adNativeHtml(texts) + adLongHtml(pics);
+  }
+  const pics = items.filter((a) => a.image);
+  const texts = items.filter((a) => !a.image);
+  const cards = texts.length ? `<div class="adgrid">${texts.map((a) => `
+    <div class="adcard ${a.link ? 'go' : ''}" ${safeLink(a.link) ? `data-go="${esc(safeLink(a.link))}"` : ''}>
+      <span class="lbl">推广</span>
+      <div><b>${esc(a.title || '')}</b>${a.text ? `<p>${esc(a.text)}</p>` : ''}</div>
+    </div>`).join('')}</div>` : '';
+  return adLongHtml(pics) + cards;
+}
+function paintAdBar() {
+  const el = $('#adbar');
+  if (!el) return;
+  const html = adSlot('text_top', 'text');
+  el.innerHTML = html;
+}
+/* 广告位不再内嵌 onclick，统一走 data-go 委托 */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest && e.target.closest('[data-go]');
+  if (!el) return;
+  e.preventDefault();
+  const url = safeLink(el.getAttribute('data-go'));
+  if (url) window.open(url, '_blank', 'noopener');
+});
+
+if (DEBUG) $('#dbgBadge').style.display = '';
+
+async function api(path, opt = {}) {
+  const r = await fetch(path, {
+    method: opt.method || 'GET',
+    headers: opt.body ? { 'content-type': 'application/json' } : {},
+    body: opt.body ? JSON.stringify(opt.body) : undefined,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) {
+    const e = new Error(j.error || ('HTTP ' + r.status));
+    e.code = j.code; e.quota = j.quota; e.status = r.status;
+    throw e;
+  }
+  return j;
+}
+
+const tokOf = (play) => (String(play || '').match(/\/v\/([\w-]+)\.m3u8/) || [])[1] || '';
+const dlVideo = (v, d) => {
+  const t = tokOf(v.play);
+  const ext = CONFIG && CONFIG.ffmpeg === false ? 'ts' : 'mp4';
+  return t ? `/d/${t}.${ext}?name=${encodeURIComponent(d.title || 'video')}` : '';
+};
+const dlImages = (d) => `/d/img/${d.pid}.zip`;
+
+let players = [];
+function destroyPlayers() { players.forEach((h) => { try { h.destroy(); } catch {} }); players = []; }
+const mp4Of = (url) => { const t = tokOf(url); return t ? `/d/${t}.mp4?play=1` : ''; };
+
+/**
+ * 2026-12-04 播放器改造：
+ *  a) 只有第一个视频自动起播，其余点遮罩才挂播放器 —— 三个视频同时在拉分片会把带宽抢光，
+ *     表现就是「点了播放一直转圈/播不动」。
+ *  b) hls.js 换成 1.5.17（0.13.2 太老：fMP4/EXT-X-MAP 支持不完整、缓冲策略也不对）。
+ *  c) 自愈失败不再只弹提示：自动切到 /d/<token>.mp4（服务端 ffmpeg 直出 MP4），
+ *     浏览器原生就能放，HEVC 之外基本都能播出来。
+ */
+function mount(video, url) {
+  if (video._mounted) return;
+  video._mounted = true;
+  const wrap = video.parentNode;
+  const overlay = wrap && wrap.querySelector ? wrap.querySelector('.vplay') : null;
+
+  const toMp4 = (reason) => {
+    if (video._mp4done) return;
+    /* 服务端没有 ffmpeg 时 /d/<token>.mp4 实际返回的是 TS 流，切过去只会黑屏卡 0，
+     * 不如留在 HLS 上重连（HLS 侧已经做了合并分片 + 深度预取）。 */
+    if (CONFIG && CONFIG.ffmpeg === false) {
+      video._hlsRetry = (video._hlsRetry || 0) + 1;
+      if (video._hlsRetry <= 5) {
+        console.warn('[player] HLS 失败且服务端无 ffmpeg，重试 HLS:', reason, video._hlsRetry);
+        try { video._hls.startLoad(); } catch {}
+        return;
+      }
+    }
+    const mp4 = mp4Of(url);
+    if (!mp4) { toast('播放出错，请刷新或重新解析'); return; }
+    video._mp4done = true;
+    if (video._hls) { try { video._hls.destroy(); } catch {} video._hls = null; }
+    console.warn('[player] HLS 失败，切直连 MP4:', reason);
+    video.src = mp4;
+    try { video.load(); } catch {}
+    const p = video.play(); if (p && p.catch) p.catch(() => {});
+    toast('已切换直连播放');
+  };
+
+  const start = () => {
+    if (video._hls || video._mp4done) return;
+    if (overlay) overlay.remove();
+    if (window.Hls && Hls.isSupported()) {
+      const h = new Hls({
+        maxBufferLength: 45,              // 合并后每片约 4.6s，45s ≈ 10 组，弱网更抗抖
+        maxMaxBufferLength: 90,
+        backBufferLength: 30,
+        maxBufferSize: 60 * 1000 * 1000,
+        startFragPrefetch: true,          // 首片还没 append 就先拉下一片
+        manifestLoadingTimeOut: 20000,    // 慢链路上默认 10s 会把播放直接判死
+        manifestLoadingMaxRetry: 4,
+        manifestLoadingRetryDelay: 800,
+        levelLoadingTimeOut: 20000,
+        fragLoadingTimeOut: 45000,
+        fragLoadingMaxRetry: 6,
+        fragLoadingRetryDelay: 800,
+      });
+      video._hls = h;
+      let healed = 0;
+      h.on(Hls.Events.ERROR, (_, d) => {
+        if (!d.fatal) return;
+        console.warn('[hls]', d.type, d.details);
+        if (healed < 3 && (d.type === Hls.ErrorTypes.MEDIA_ERROR || d.type === Hls.ErrorTypes.NETWORK_ERROR)) {
+          healed++;
+          try {
+            if (d.type === Hls.ErrorTypes.MEDIA_ERROR) h.recoverMediaError();
+            else h.startLoad();
+            return;
+          } catch {}
+        }
+        toMp4(d.details || d.type);
+      });
+      h.loadSource(url);
+      h.attachMedia(video);
+      players.push(h);
+    } else {
+      // iOS Safari 走原生 HLS；不支持 MSE 的老 WebView 直接给 MP4
+      video.src = url;
+      video.addEventListener('error', () => toMp4('native error'), { once: true });
+    }
+  };
+
+  if (overlay) {
+    overlay.addEventListener('click', start, { once: true });
+  } else {
+    start();
+  }
+}
+
+function viewHome() {
+  destroyPlayers();
+  const recent = store.get('recent', []);
+  const s = CONFIG.stats || {};
+  $('#app').innerHTML = `
+    <section class="hero">
+      <div class="eyebrow"><i></i> HAIJIAO · 视频解析</div>
+      <div class="vstats" id="vstats"><span>总访问<b>–</b></span><span>今日<b>–</b></span><span>在线<b>–</b></span></div>
+      <h1>粘贴帖子pid，<em>马上开播</em></h1>
+      <p>粘贴帖子链接或 PID，几秒出视频和图集，直接在线看</p>
+      <div class="search">
+        <div class="sbox">
+          <input id="q" placeholder="输入 pid 或关键词，例如 2288586" autocomplete="off" enterkeyhint="go">
+          <button class="btn g" id="pasteBtn" type="button">粘贴</button>
+          <button class="btn" id="go">立即解析</button>
+        </div>
+        <div class="hint">支持格式：帖子链接 / PID 数字 · <a id="clearBtn">清空</a> · 不会用？<a href="/#howto">看使用教程 →</a></div>
+        <div class="ex">
+          <span>热门示例：</span>
+          ${(CONFIG.examples && CONFIG.examples.length ? CONFIG.examples : ['2288586', '2304257', '舅妈'])
+            .map((x) => {
+              const kw = !/^\d{5,}$/.test(String(x));
+              return `<b data-ex="${esc(x)}">${kw ? '搜「' + esc(x) + '」' : esc(x)}</b>`;
+            }).join('')}
+        </div>
+        <div class="adv" id="advBox">
+          <div class="sbox" style="margin-top:8px">
+            <input id="free" placeholder="线路参数（留空自动）" autocomplete="off" inputmode="numeric">
+          </div>
+        </div>
+        ${DEBUG ? '<div style="margin-top:8px"><button class="btn g" id="advBtn">高级参数</button></div>' : ''}
+        <div class="qchip" id="qchip"></div>
+        ${adSlot('home_search', 'text')}
+      </div>
+    </section>
+    ${adSlot('home_top', 'banner')}
+    <div class="txtad"><a href="https://t.me/+JrtihJ2gFv8zNDVh" target="_blank" rel="noopener">海角社区-破解群</a><a href="https://haijiaotool.cc/go/6020" target="_blank" rel="noopener">澳门新葡京</a><a href="https://haijiaotool.cc/go/xiaomingtg" target="_blank" rel="noopener">VPN推荐</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a><a href="https://t.me/haijiaotoolcc" target="_blank" rel="noopener">文字广告位</a></div>
+      <div class="home-main">
+    <div class="sech"><div><h2>没有 PID？从热门开始</h2><p>点一张图直接解析，先试试播放顺不顺</p></div><a href="#/rank">完整排行榜 →</a></div>
+    <div class="grid" id="hot"><div class="empty"><div class="sp1" style="margin:0 auto"></div></div></div>
+    <div id="hotSentinel"></div>
+    ${adSlot('home_mid', 'text')}
+
+    ${recent.length ? '<h2 class="sec">最近看过</h2><div class="grid" id="recent"></div>' : ''}
+    </div>
+  `;
+
+  const q = $('#q');
+  // 输入框默认留空，不回填上次搜索
+  $('#go').onclick = () => run(q.value.trim());
+  q.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(q.value.trim()); });
+  document.querySelectorAll('[data-ex]').forEach((b) => b.onclick = () => { q.value = b.dataset.ex; run(b.dataset.ex); });
+  const advBtn = $('#advBtn');
+  if (advBtn) advBtn.onclick = () => $('#advBox').classList.toggle('open');
+  const pasteBtn = $('#pasteBtn');
+  if (pasteBtn) pasteBtn.onclick = async () => {
+    try { if (navigator.clipboard && navigator.clipboard.readText) { const t = await navigator.clipboard.readText(); if (t) q.value = t.trim(); } } catch (e) {}
+    q.focus();
+  };
+  const clearBtn = $('#clearBtn');
+  if (clearBtn) clearBtn.onclick = () => { q.value = ''; q.focus(); };
+
+  if (recent.length) {
+    const paintRecent = () => {
+      const box = $('#recent');
+      if (!box) return;
+      box.innerHTML = store.get('recent', []).map(cardHtml).join('');
+      bindCards('#recent');
+    };
+    paintRecent();
+    fillCovers(recent, 'recent').then((changed) => { if (changed) paintRecent(); });
+  }
+  paintQuota();
+  loadHot();
+  const fmtN = (n) => n >= 1000 ? (n / 1000).toFixed(2).replace(/\.?0+$/, '') + 'K' : String(n);
+  const paintVisits = (v) => {
+    const el = $('#vstats');
+    if (!el || !v) return;
+    el.innerHTML = `<span>总访问<b>${fmtN(v.total || 0)}</b></span><span>今日<b>${fmtN(v.today || 0)}</b></span><span>在线<b>${v.online || 0}</b></span>`;
+  };
+  /* 访问统计：d-vps 同款逻辑——localStorage 存固定访客ID，进页面首次发 new_visit=true，
+     之后每约 15 秒发一次心跳 new_visit=false（只算在线）；同一访客每天总访问只算 1 次，刷新不加数 */
+  const pulseVid = () => {
+    try {
+      let v = localStorage.getItem('hj_pulse_vid');
+      if (!v || !/^[A-Za-z0-9_-]{8,64}$/.test(v)) {
+        v = (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : Math.random().toString(36).slice(2) + Date.now().toString(36));
+        localStorage.setItem('hj_pulse_vid', v);
+      }
+      return v;
+    } catch { return 'tmp-' + Math.random().toString(36).slice(2); }
+  };
+  let pulseStarted = false, pulseTimer = null, pulseLast = 0;
+  const sendPulse = (isNew) => {
+    fetch('/api/pulse', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ visitor_id: pulseVid(), new_visit: isNew }), keepalive: true })
+      .then((r) => r.json()).then(paintVisits).catch(() => {});
+  };
+  const pulseLoop = (isNew) => {
+    if (document.hidden) return;
+    sendPulse(isNew); pulseLast = Date.now();
+    clearTimeout(pulseTimer);
+    pulseTimer = setTimeout(() => pulseLoop(false), 12000 + Math.random() * 6000);
+  };
+  const startPulse = () => { if (pulseStarted) return; pulseStarted = true; pulseLoop(true); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clearTimeout(pulseTimer); pulseTimer = null; }
+    else if (pulseStarted && !pulseTimer) {
+      const wait = Math.max(0, 3000 - (Date.now() - pulseLast));
+      pulseTimer = setTimeout(() => pulseLoop(false), wait);
+    }
+  });
+  window.addEventListener('pagehide', () => clearTimeout(pulseTimer));
+  startPulse();
+  fetch('/api/visits').then((r) => r.json()).then(paintVisits).catch(() => {});
+}
+
+function paintUser() {
+  const b = $('#userBtn');
+  if (!b) return;
+  const fab = $('#fabTg');
+  if (fab) fab.style.display = (!USER || !(USER.providers || []).includes('telegram')) ? '' : 'none';
+  if (!USER) {
+    b.className = 'userbtn out';
+    b.href = '/#/login';
+    b.textContent = '账号';
+    return;
+  }
+  const vip = USER.member && USER.member.active;
+  b.className = 'userbtn' + (vip ? ' vip' : '');
+  b.href = '/#/me';
+  b.innerHTML = `${avatarHtml(USER)}<span>${esc((USER.name || USER.username).slice(0, 10))}${vip ? ' ♛' : ''}</span>`;
+}
+function paintQuota() {
+  const el = $('#qchip');
+  if (!el) return;
+  const vip = USER && USER.member && USER.member.active;
+  if (vip) {
+    el.style.display = 'inline-flex';
+    el.classList.add('vip');
+    el.classList.remove('warn');
+    if (USER.member.permanent) {
+      el.innerHTML = `永久会员 · 不限次数 · <b data-me>会员中心</b>`;
+      const m = el.querySelector('[data-me]');
+      if (m) m.onclick = () => { location.hash = '#/me'; };
+      return;
+    }
+    const left = USER.member.unlimited ? '不限次数' : `今日还剩 ${USER.member.left} 次`;
+    const until = (USER.member.until || '').slice(0, 10);
+    el.innerHTML = `会员 · ${left}${until ? ` · 至 ${until}` : ''} · <b data-me>会员中心</b>`;
+    const m = el.querySelector('[data-me]');
+    if (m) m.onclick = () => { location.hash = '#/me'; };
+    return;
+  }
+  el.classList.remove('vip');
+  if (!USER) {
+    el.style.display = 'inline-flex';
+    el.classList.remove('warn');
+    el.innerHTML = `先登录才能解析 · 注册送体验次数 · <b data-login>去登录</b>`;
+    const lb = el.querySelector('[data-login]');
+    if (lb) lb.onclick = () => { location.href = '/#/login'; };
+    return;
+  }
+  if (QUOTA.enabled === false) { el.style.display = 'none'; return; }
+  el.style.display = 'inline-flex';
+  el.classList.toggle('warn', !!QUOTA.needShare);
+  const pend = QUOTA.pending ? ` · ${QUOTA.pending} 人已打开` : '';
+  const credits = Number((USER.member && USER.member.credits) || 0);
+  const creditBit = credits > 0 ? ` · 体验还剩 ${credits} 次` : '';
+  if (QUOTA.needShare && credits <= 0) {
+    const vipLink = (CONFIG.plans && CONFIG.plans.length && !(USER && USER.member && USER.member.active))
+      ? ' · <b data-vip>开通会员不限次</b>' : '';
+    el.innerHTML = `今日公益已用完${pend} · <b data-invite>邀请好友再得 ${QUOTA.shareBonus || 10} 次</b>${vipLink}`;
+    const vb = el.querySelector('[data-vip]');
+    if (vb) vb.onclick = () => { location.href = '/#/store'; };
+  } else {
+    el.innerHTML = `今日公益还剩 <b>${QUOTA.left}</b> 次${creditBit}${pend} · <b data-invite>邀请好友</b>`;
+  }
+  const b = el.querySelector('[data-invite]');
+  if (b) b.onclick = () => showShareGate(QUOTA);
+}
+
+async function refreshQuota() {
+  try {
+    const j = await (await fetch('/api/quota')).json();
+    QUOTA = Object.assign(QUOTA, j);
+    if (j.member && USER) USER.member = j.member;
+    paintQuota();
+  } catch {}
+}
+
+function inviteUrl(pid) {
+  // 门户页在 /，海角 SPA 在 /hj/；邀请参数必须落到能吃掉 ?i= 的页面
+  const u = new URL(location.origin + '/hj/');
+  if (QUOTA.invite) u.searchParams.set('i', QUOTA.invite);
+  if (pid) u.searchParams.set('pid', String(pid));
+  return u.toString();
+}
+
+async function acceptInviteFromUrl() {
+  const code = (qs.get('i') || qs.get('invite') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 16);
+  if (code) {
+    try {
+      const j = await api('/api/invite', { method: 'POST', body: { code } });
+      if (j.quota) QUOTA = Object.assign(QUOTA, j.quota);
+      if (j.bound) toast('已通过邀请进入，成功解析 1 次后对方才能加次数');
+    } catch {}
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('i');
+      u.searchParams.delete('invite');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch {}
+  }
+}
+
+function sharePayload(url, title) {
+  return {
+    title: title || CONFIG.siteName || '海角解析',
+    text: '登录后每天免费5次，粘贴帖子pid就能在线看',
+    url,
+  };
+}
+
+async function copyText(url) {
+  try {
+    await navigator.clipboard.writeText(url);
+    return true;
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return !!ok;
+  } catch {
+    return false;
+  }
+}
+
+async function doShare(url, title) {
+  const payload = sharePayload(url, title);
+  try {
+    if (navigator.share) {
+      await navigator.share(payload);
+      return true;
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return false;
+  }
+  return copyText(url);
+}
+
+function inviteStatText() {
+  const ok = QUOTA.invited || QUOTA.shares || 0;
+  const max = QUOTA.shareMax || 20;
+  const pend = QUOTA.pending || 0;
+  const owed = QUOTA.owed || 0;
+  return `今日已成功 ${ok}/${max} 人`
+    + (pend ? ` · ${pend} 人已打开，还没解析` : '')
+    + (owed ? ` · ${owed} 人已成功，明天到账` : '');
+}
+
+function vipCtaText(prefix) {
+  const plans = CONFIG.plans || [];
+  const isVip = USER && USER.member && USER.member.active;
+  if (!plans.length || isVip) return '';
+  const low = plans.reduce((a, b) => (Number(a.price) <= Number(b.price) ? a : b));
+  const price = low && low.price > 0 ? ` · 低至 <b>${low.price}</b> 元` : '';
+  return `${prefix || '不想等？'}<a href="#/me">开通会员</a>，解析不限次数${price}`;
+}
+
+function showShareGate(q) {
+  if (q) QUOTA = Object.assign(QUOTA, q);
+  const vip = $('#sgVip');
+  if (vip) {
+    const html = vipCtaText('或 ');
+    vip.style.display = html ? 'block' : 'none';
+    vip.innerHTML = html;
+    const a = vip.querySelector('a');
+    if (a) a.onclick = () => { $('#sgate').classList.remove('show'); };
+  }
+  $('#sgTitle').textContent = QUOTA.needShare ? '今日公益次数已用完' : '邀请好友';
+  $('#sgDaily').textContent = String(QUOTA.daily ?? 10);
+  $('#sgBonus').textContent = String(QUOTA.shareBonus ?? 10);
+  $('#sgHint').textContent = '';
+  const url = inviteUrl();
+  $('#sgLink').textContent = url;
+  $('#sgStat').textContent = inviteStatText();
+  const ref = CONFIG.referral || {};
+  const refEl = $('#sgRef');
+  if (refEl) refEl.textContent = (ref.enabled !== false && ref.rate > 0) ? `好友通过你的链接买会员，你拿订单金额的 ${Math.round(ref.rate * 100)}% 分成，满 ${ref.minWithdraw || 50} 元可提现。` : '';
+  const box = $('#sgate');
+  box.classList.add('show');
+  const copied = (ok) => {
+    $('#sgHint').textContent = ok
+      ? '链接已复制。对方打开并成功解析 1 次后，次数才会到账'
+      : '复制失败，请长按上方链接手动复制';
+  };
+  $('#sgShare').onclick = async () => {
+    const ok = await doShare(url, (CONFIG.siteName || '海角解析') + ' · 邀请');
+    copied(ok);
+  };
+  $('#sgCopy').onclick = async () => { copied(await copyText(url)); };
+  $('#sgClose').onclick = () => { box.classList.remove('show'); refreshQuota(); };
+  box.onclick = (e) => { if (e.target === box) { box.classList.remove('show'); refreshQuota(); } };
+}
+
+function stillCover(u) {
+  const s = String(u || '');
+  if (!s || /[?&]still=1(?:&|$)/.test(s)) return s;
+  return s + (s.includes('?') ? '&' : '?') + 'still=1';
+}
+function cardHtml(t, opt) {
+  const pay = Number(t.type) === 1;
+  return `<article class="card" data-pid="${t.pid}">
+    <div class="cv">
+      <div class="ph">▶</div>
+      ${t.cover ? `<img loading="lazy" data-proxy="${esc(stillCover(t.cover))}" data-kind="cover" alt="" onload="this.classList.add('in')">` : ''}
+      ${(opt && opt.remove) ? `<span class="rm" data-rm="${esc(t.pid)}" title="取消收藏">×</span>` : ''}
+      <div class="play"><span>▶</span></div>
+      <span class="tag ${pay ? 'pay' : ''}">${pay ? '会员' : '免费'}</span>
+    </div>
+    <div class="bd">
+      <div class="tt">${esc(t.title || '无标题')}</div>
+      <div class="mt"><span>${esc(t.node || '')}</span>${t.views ? `<span>${num(t.views)} 浏览</span>` : ''}</div>
+    </div>
+  </article>`;
+}
+function bindCards(scope) {
+  document.querySelectorAll(`${scope} .card`).forEach((el) => {
+    el.onclick = () => { location.hash = '#/p/' + el.dataset.pid; };
+  });
+  bindProxyImgs(scope);
+}
+
+/* 无限滚动：哨兵 + IntersectionObserver，复用现有加载函数；手动“下一页”按钮保留作兜底 */
+let INF_OBS = null;
+function observeSentinel(sel, canLoad, doLoad) {
+  if (INF_OBS) { INF_OBS.disconnect(); INF_OBS = null; }
+  const el = document.querySelector(sel);
+  if (!el || !('IntersectionObserver' in window)) return;
+  INF_OBS = new IntersectionObserver((es) => {
+    for (const en of es) { if (en.isIntersecting && canLoad()) doLoad(); }
+  }, { rootMargin: '600px' });
+  INF_OBS.observe(el);
+}
+const HOT = { page: 1, hasMore: true, loading: false };
+async function loadHot() {
+  const box = $('#hot');
+  if (!box) return;
+  HOT.page = 1; HOT.hasMore = true; HOT.loading = false;
+  try {
+    const j = await api('/api/hot?page=1&limit=24');
+    const rows = (j.results || []).filter((t) => t.hasVideo);
+    HOT.hasMore = !!j.hasMore;
+    box.innerHTML = rows.length ? rows.map(cardHtml).join('') : '<div class="empty"><i>◌</i>暂时没有推荐，稍后再来</div>';
+    bindCards('#hot');
+    observeSentinel('#hotSentinel', () => !HOT.loading && HOT.hasMore, loadHotMore);
+  } catch (e) {
+    box.innerHTML = `<div class="empty"><i>◌</i>热门加载失败，请稍后重试</div>`;
+  }
+}
+async function loadHotMore() {
+  if (HOT.loading || !HOT.hasMore) return;
+  HOT.loading = true;
+  try {
+    const j = await api('/api/hot?page=' + (HOT.page + 1) + '&limit=24');
+    const rows = (j.results || []).filter((t) => t.hasVideo);
+    HOT.page += 1;
+    HOT.hasMore = !!j.hasMore;
+    const box = $('#hot');
+    if (box && rows.length) {
+      box.insertAdjacentHTML('beforeend', rows.map(cardHtml).join(''));
+      bindCards('#hot');
+    }
+    if (!HOT.hasMore) { const s2 = $('#hotSentinel'); if (s2) s2.remove(); }
+  } catch (e) { /* 失败就停住，不刷屏 */
+  }
+  HOT.loading = false;
+}
+
+let CUR = null;
+
+async function viewResult(pid) {
+  destroyPlayers();
+  showErr('');
+  $('#app').innerHTML = `<div class="back" onclick="location.hash='#/'">‹ 返回首页</div><div id="res"></div>`;
+  load(true);
+  try {
+    const free = localStorage.getItem('hj_free') || '';
+    const d = await api('/api/resolve?input=' + encodeURIComponent(pid) + (free ? '&free=' + encodeURIComponent(free) : ''));
+    CUR = d;
+    if (d.quota) { QUOTA = Object.assign(QUOTA, d.quota); }
+    if (d.member && USER) { USER.member = d.member; paintUser(); }
+    localStorage.setItem('hj_last', String(pid));
+    renderResult(d);
+    pushRecent(mediaItem(d));
+  } catch (e) {
+    if (e.code === 'NEED_LOGIN') {
+      $('#res').innerHTML = `<div class="empty"><i>🔐</i>解析需要先登录<br>
+        <span style="font-size:13px">登录后每天可免费解析，注册免费、30 秒搞定</span><br>
+        <a href="/#/login">去登录 / 注册</a></div>`;
+      return;
+    }
+    if (e.code === 'MEMBER_QUOTA') {
+      if (e.member && USER) USER.member = e.member;
+      $('#res').innerHTML = `<div class="empty"><i>♛</i>今日会员次数已用完<br>
+        <a href="#/me">去会员中心看看</a></div>`;
+      return;
+    }
+    if (e.code === 'NEED_SHARE') {
+      const vipLine = vipCtaText('，或');
+      $('#res').innerHTML = `<div class="empty"><i>🎁</i>今日公益次数已用完<br>
+        <span style="font-size:13px">邀请好友打开链接并成功解析 1 次，才能再得 ${(e.quota && e.quota.shareBonus) || 10} 次${vipLine ? '<br>' + vipLine : ''}</span></div>`;
+      showShareGate(e.quota);
+      return;
+    }
+    if (e.code === 'UPSTREAM') {
+      $('#res').innerHTML = `<div class="empty"><i>◌</i>${esc(e.message || '源站暂时连不上')}<br><span style="font-size:13px">稍后再试，不用反复点</span></div>`;
+      return;
+    }
+    if (e.code === 'RATE_LIMITED') {
+      showErr(e.message);
+      $('#res').innerHTML = `<div class="empty"><i>⏳</i>操作太频繁<br><span style="font-size:13px">请过一会儿再点解析</span></div>`;
+      return;
+    }
+    showErr('解析失败：' + e.message);
+    $('#res').innerHTML = `<div class="empty"><i>◌</i>没有找到这个帖子<br><span style="font-size:13px">请检查 pid 是否正确，或换一个试试</span></div>`;
+  } finally {
+    load(false);
+  }
+}
+
+function renderResult(d) {
+  destroyPlayers();      // 重新渲染前先销毁旧的 hls 实例，别让上一份结果继续偷偷拉分片
+  const paid = !!d.paid, leaked = !!d.leak;
+  const chipPay = paid
+    ? (d.bought ? '<span class="chip ok">已解锁</span>' : '<span class="chip warn">会员内容</span>')
+    : '<span class="chip ok">免费</span>';
+
+  const vids = (d.videos || []).map((v, i) => `
+    <div class="vid">
+      <div class="vbar">
+        <b>视频 ${i + 1}</b>
+        <span class="chip">${esc(fmt(v.duration))}</span>
+        ${v.leaked ? '<span class="chip ok">完整版</span>' : '<span class="chip warn">试看</span>'}
+        <span class="sp">
+          <button class="btn g" data-copy="${esc(location.origin + v.play)}">复制链接</button>
+          <a class="btn g" href="${esc(dlVideo(v, d))}" download>${CONFIG && CONFIG.ffmpeg === false ? '下载 TS' : '下载 MP4'}</a>
+        </span>
+      </div>
+      <div class="vwrap">
+        <video controls playsinline webkit-playsinline preload="${i === 0 ? 'metadata' : 'none'}" data-src="${esc(v.play)}"></video>
+        ${i === 0 ? '' : `<div class="vplay" data-vplay="${i}"><b>▶ 播放视频 ${i + 1}</b></div>`}
+      </div>
+      <div class="vft">
+        <button class="btn g" data-fav>${isFav(d.pid) ? '★ 已收藏' : '☆ 收藏'}</button>
+        <button class="btn g" data-share>分享</button>
+        ${!v.leaked
+          ? '<span class="hintline">当前为试看片段，完整版需在原站解锁</span>'
+          : `<span class="hintline">${v.segments ? v.segments + ' 个分段 · 边下边播' : ''}${CONFIG && CONFIG.ffmpeg === false ? ' · 下载为 TS，用支持 TS 的播放器打开' : ''}</span>`}
+      </div>
+      ${DEBUG ? dbgBox(v) : ''}
+    </div>`).join('');
+
+  const imgs = (d.images || []).map((it, i) => {
+    const src = typeof it === 'string' ? it : it.url;
+    return `<figure data-i="${i}"><div class="sk"></div><img loading="lazy" data-proxy="${esc(src)}" data-kind="gal" alt="图 ${i + 1}"
+              onload="this.classList.add('in');this.parentNode.querySelector('.sk')&&this.parentNode.querySelector('.sk').remove()"></figure>`;
+  }).join('');
+
+  $('#res').innerHTML = `
+    <div class="head">
+      <h1>${esc(d.title || '无标题')}</h1>
+      <div class="chips">
+        ${chipPay}
+        ${paid && !d.bought && leaked ? '<span class="chip acc">可直接观看</span>' : ''}
+        <span class="chip">${esc(d.author || '匿名')}</span>
+        ${d.node ? `<span class="chip">${esc(d.node)}</span>` : ''}
+        ${d.viewCount != null ? `<span class="chip">${num(d.viewCount)} 浏览</span>` : ''}
+        ${d.videos && d.videos[0] && d.videos[0].duration ? `<span class="chip">${esc(fmt(d.videos[0].duration))}</span>` : ''}
+      </div>
+    </div>
+    ${adSlot('result_top', 'text')}
+    ${vids || '<div class="empty"><i>▣</i>这个帖子没有视频</div>'}
+    ${imgs ? `<h2 class="sec">图集 ${d.images.length} 张
+        <a class="btn g" style="font-weight:400" href="${esc(dlImages(d))}" download>打包下载</a></h2>
+      <div class="gal" id="gal">${imgs}</div>` : ''}
+    ${adSlot('result_mid')}
+    <h2 class="sec">继续观看 <a href="#/rank">更多 →</a></h2>
+    <div class="grid" id="moreRec"><div class="empty"><div class="sp1" style="margin:0 auto"></div></div></div>
+    ${adSlot('result_bottom', 'text')}
+    ${DEBUG ? `<div class="dbgbox">
+        <b>调试信息</b> pid=${d.pid} · 附件=${(d.videos || []).map((v) => v.attId).join(',') || '无'} ·
+        通行证=${esc(d.freeTid)} · 购买=${d.bought} · 命中=${d.leak} · 耗时=${d.costMs}ms
+      </div>` : ''}
+  `;
+
+  document.querySelectorAll('video[data-src]').forEach((v) => mount(v, v.dataset.src));
+  document.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast('链接已复制'); } catch { toast('复制失败'); }
+  });
+  document.querySelectorAll('[data-fav]').forEach((b) => b.onclick = () => {
+    const on = toggleFav(mediaItem(d));
+    b.textContent = on ? '★ 已收藏' : '☆ 收藏'; toast(on ? '已收藏' : '已取消收藏');
+  });
+  document.querySelectorAll('[data-share]').forEach((b) => b.onclick = async () => {
+    const url = inviteUrl(d.pid);
+    const ok = await doShare(url, d.title);
+    toast(ok ? '邀请链接已复制，对方解析成功后才会加次数' : '已取消');
+  });
+
+  const gal = $('#gal');
+  if (gal) gal.querySelectorAll('figure').forEach((f) => { f.onclick = () => openLb(Number(f.dataset.i)); });
+  bindProxyImgs('#gal');
+
+  loadMoreRec(d.pid);
+}
+
+let REC_POOL = [];
+async function loadMoreRec(excludePid) {
+  const box = $('#moreRec');
+  if (!box) return;
+  try {
+    if (!REC_POOL.length) {
+      const page = 1 + Math.floor(Math.random() * 3);
+      const j = await api('/api/hot?page=' + page + '&limit=24');
+      REC_POOL = (j.results || []).filter((t) => t.hasVideo);
+    }
+    const rows = REC_POOL.filter((t) => String(t.pid) !== String(excludePid)).slice(0, 8);
+    if (!rows.length) { box.innerHTML = '<div class="empty"><i>◌</i>暂时没有更多推荐</div>'; return; }
+    box.innerHTML = rows.map(cardHtml).join('');
+    bindCards('#moreRec');
+  } catch {
+    box.innerHTML = '<div class="empty"><i>◌</i>推荐加载失败</div>';
+  }
+}
+
+function dbgBox(v) {
+  return `<div class="dbgbox">
+      <b>附件</b> ${v.attId} · <b>命中</b> ${v.leaked} · <b>分段</b> ${v.segments || 0}
+    </div>`;
+}
+
+let LBi = 0;
+function openLb(i) {
+  const list = (CUR && CUR.images ? CUR.images : []).map((it) => (typeof it === 'string' ? it : it.url));
+  if (!list.length) return;
+  LBi = (i + list.length) % list.length;
+  $('#lbi').src = list[LBi];
+  $('#lb').classList.add('show');
+}
+$('#lbx').onclick = () => $('#lb').classList.remove('show');
+$('#lbi').onclick = (e) => e.stopPropagation();
+$('#lb').onclick = () => $('#lb').classList.remove('show');
+$('#lbp').onclick = (e) => { e.stopPropagation(); openLb(LBi - 1); };
+$('#lbn').onclick = (e) => { e.stopPropagation(); openLb(LBi + 1); };
+document.addEventListener('keydown', (e) => {
+  if (!$('#lb').classList.contains('show')) return;
+  if (e.key === 'Escape') $('#lb').classList.remove('show');
+  if (e.key === 'ArrowLeft') openLb(LBi - 1);
+  if (e.key === 'ArrowRight') openLb(LBi + 1);
+});
+
+function viewGuide() {
+  destroyPlayers();
+  $('#app').innerHTML = `
+    <div class="back" onclick="location.hash='#/'">‹ 返回首页</div>
+    <div class="head"><h1>使用教程</h1></div>
+    <p style="color:var(--dim);font-size:14px;margin:0 0 16px">三分钟上手，打开就能看，不用额外安装任何软件。</p>
+
+    <h2 class="sec">三步看片</h2>
+    <div class="steps">
+      <div class="step"><h4>复制帖子pid</h4><p>帖子地址里 <span class="kbd">pid=</span> 后面那串数字就是，例如 <span class="kbd">?pid=2288586</span> 里的 <span class="kbd">2288586</span>。整条链接直接贴也行。</p></div>
+      <div class="step"><h4>粘贴到首页输入框</h4><p>点「立即解析」，一般 1～3 秒出结果。第一次会稍慢，之后都会更快。</p></div>
+      <div class="step"><h4>点播放即可</h4><p>进度条可以随便拖，边下边播。下面的图集点一下看大图，左右键翻页，Esc 关闭。</p></div>
+    </div>
+
+    <h2 class="sec">进阶用法</h2>
+    <div class="steps">
+      <div class="step"><h4>关键词搜索</h4><p>输入框里输入不是数字的内容就会去搜帖子，例如 <span class="kbd">舅妈</span>。结果只列带视频的，点一下直接解析。</p></div>
+      <div class="step"><h4>收藏与最近</h4><p>结果页点「☆ 收藏」存下来，首页会出现「最近看过」。登录后会同步到账号，换手机也能看到。</p></div>
+      <div class="step"><h4>邀请好友加次数</h4><p>点「分享」或首页的「邀请好友」，把邀请链接发出去。对方打开并成功解析 1 次，你才会加次数。同一个浏览器自己点开不算，已经解析过的人再点也不算。</p></div>
+    </div>
+
+    <h2 class="sec">常见问题</h2>
+    <details><summary>为什么有的视频只有几十秒？</summary><div class="ans">那条帖子本身只公开了试看片段，完整版需要在原站解锁。页面会用「试看 / 完整版」标出来。</div></details>
+    <details><summary>图片空白或者裂图？</summary><div class="ans">通常是原图已经被作者或站方删除。刷新一次还不行就是真的没了，和解析无关。</div></details>
+    <details><summary>一直显示「正在解析」？</summary><div class="ans">先刷新页面重试；长视频首帧需要缓存几秒属正常。还不行就把 pid 发给运营。</div></details>
+    <details><summary>下载的 MP4 能直接播吗？</summary><div class="ans">有转码时是 MP4，手机相册能直接打开。没有转码时文件是 TS，用支持 TS 的播放器打开。</div></details>
+    <details><summary>下载到一半断了？</summary><div class="ans">重新点一次即可，会从头开始。大文件建议用电脑下载，手机切后台容易被系统掐断。</div></details>
+    <details><summary>打不开页面？</summary><div class="ans">刷新后再试；确认地址无误。本站前台无需密码，打开即可使用。</div></details>
+    <details><summary>每天能解析几次？</summary><div class="ans">要先登录。登录后每天有公益次数，注册另送体验次数。用完后邀请好友成功解析 1 次，才能再得奖励次数。同一条帖子当天重复打开不占次数。</div></details>
+    <details><summary>会记录我看过什么吗？</summary><div class="ans">服务端只按天统计公益次数。没登录时收藏和最近浏览只在本机；登录后会同步到账号，方便换设备。</div></details>
+    <details><summary>忘记密码怎么办？</summary><div class="ans">登录页点「忘记密码」，用注册时保存的恢复码设置新密码。没有恢复码可以联系客服，或用 Google / X / Telegram 登录。</div></details>
+    <div class="more">还有问题？机器人里问 <a href="https://t.me/haijiaotoolbot" target="_blank" rel="noopener">@haijiaotoolbot</a>。</div>
+
+    <h2 class="sec">下载</h2>
+    <div class="steps">
+      <div class="step"><h4>视频下载</h4><p>视频卡右上角点下载。有转码时是 MP4；没有转码时是 TS，用支持 TS 的播放器打开。</p></div>
+      <div class="step"><h4>图集打包</h4><p>图集标题右侧点「打包下载」，拿到 ZIP，图片按 <span class="kbd">01.jpg / 02.gif</span> 顺序命名。</p></div>
+      <div class="step"><h4>单张图</h4><p>点开大图后用浏览器自带的「存储图片」即可。</p></div>
+    </div>
+
+    <h2 class="sec">小技巧</h2>
+    <div class="steps">
+      <div class="step"><h4>直达链接</h4><p>把 <span class="kbd">?pid=帖子pid</span> 拼在首页地址后面，打开就是结果页，适合做成书签。</p></div>
+      <div class="step"><h4>长视频卡住</h4><p>拖动进度条后如果停顿，等两秒会自动追上；还不行就点一下暂停再播。</p></div>
+    </div>`;
+}
+
+async function viewStore() {
+  destroyPlayers();
+  let me = USER;
+  try { me = await loadMe(); } catch { me = USER; }
+  try { const q = await (await fetch('/api/quota')).json(); QUOTA = Object.assign(QUOTA, q); } catch {}
+  const plans = CONFIG.plans || [];
+  const vipPlans = plans.filter((p) => p.unlimited);
+  const creditPlans = plans.filter((p) => !p.unlimited);
+  const m = (me && me.member) || {};
+  const vip = !!m.active;
+  let userCard = '';
+  if (me) {
+    const left = m.unlimited ? '不限次数' : (vip ? `今日还剩 ${m.left ?? '—'} 次` : `今日公益还剩 ${QUOTA.left ?? '—'} 次`);
+    userCard = `<div class="store-user">
+      ${avatarHtml(me)}
+      <div class="grow">
+        <h2>${esc(me.name || me.username)}</h2>
+        <div class="sub">@${esc(me.username)}</div>
+        <div class="tags"><span>${vip ? '♛ ' + esc(m.planName || '会员') : '普通用户'}</span>${vip && !m.permanent && m.until ? `<span>至 ${esc(dayStr(m.until))}</span>` : ''}</div>
+      </div>
+      <div class="left"><div class="k">剩余解析次数</div><div class="v">${esc(left)}</div></div>
+    </div>
+    <div class="store-note">免费次数每天 0 点重置 · 邀请好友成功解析可再得 10 次</div>`;
+  } else {
+    userCard = `<div class="store-user">
+      <div class="grow">
+        <h2>未登录</h2>
+        <div class="sub">登录后每天免费解析 5 次</div>
+      </div>
+      <div class="left"><a class="btn" href="#/login">去登录</a></div>
+    </div>
+    <div class="store-note">免费次数每天 0 点重置 · 邀请好友成功解析可再得 10 次</div>`;
+  }
+  const buyBtn = (p, label, cls) => me
+    ? `<button class="btn store-buy ${cls}" data-buy="${esc(p.id)}" data-method="epay" data-type="alipay">${label}</button>`
+    : `<a class="btn store-buy ${cls}" href="#/me">${label}</a>`;
+  const vipCard = (p) => {
+    const perDay = p.days > 0 ? (p.price / p.days).toFixed(2) : '—';
+    return `<div class="plan">
+      <span class="perday">约 <b>¥${perDay}</b>/天</span>
+      <b>${esc(p.name)}</b>
+      <div class="price">${p.price}<small> 元</small></div>
+      <div class="per">${esc(p.desc || '')}</div>
+      <ul class="perks">
+        <li>会员解析不扣公益次数</li>
+        <li>续费天数接在到期时间后，不浪费</li>
+        <li>付完自动开通</li>
+      </ul>
+      <div class="acts">${buyBtn(p, '立即购买', 'soft')}</div>
+    </div>`;
+  };
+  const permCard = (p) => `<div class="plan wide perm">
+    <div class="badges"><span>终局之选</span><span>一次付费</span><span>永久有效</span></div>
+    <b>${esc(p.name)}</b>
+    <div class="price">${p.price}<small> 元</small></div>
+    <div class="per">∞ 永久有效</div>
+    <ul class="perks">
+      <li>${esc(p.desc || '一次付费，永久有效，解析不限次数')}</li>
+      <li>会员解析不扣公益次数</li>
+      <li>成为永久会员后无需续费</li>
+      <li>付完自动开通</li>
+    </ul>
+    <div class="acts">${buyBtn(p, '立即买断', 'hot')}</div>
+    <div class="store-note-c">一次付费永久有效 · 解析不限次数</div>
+  </div>`;
+  const creditCard = (p) => `<div class="plan">
+    <b>${esc(p.name)}</b>
+    <div class="price">${p.price}<small> 元</small></div>
+    <div class="per">${esc(p.desc || '')}</div>
+    <ul class="perks">
+      <li>不限时间，随时可用</li>
+      <li>按次使用，用完可再买</li>
+      <li>付完自动开通</li>
+    </ul>
+    <div class="acts">${buyBtn(p, '立即购买', 'soft')}</div>
+  </div>`;
+  const vipGrid = vipPlans.length ? `<div id="storeVip" class="store-grid">${vipPlans.map((p) => (p.days >= 3650 ? permCard(p) : vipCard(p))).join('')}</div>` : '';
+  const creditGrid = creditPlans.length ? `<div id="storeCredits" class="store-grid one"${vipPlans.length ? ' style="display:none"' : ''}>${creditPlans.map(creditCard).join('')}</div>` : '';
+  const tabs = (vipPlans.length && creditPlans.length) ? `<div class="store-tabs">
+    <button class="store-tab on" id="tabVip" type="button">♛ 会员套餐</button>
+    <button class="store-tab" id="tabCredits" type="button">解析次数包</button>
+  </div>` : '';
+  $('#app').innerHTML = `
+    <div class="store-hero">
+      <div class="store-eyebrow">HAIJIAO · MEMBERSHIP</div>
+      <h1>海角会员</h1>
+      <p>一次开通，无限解析 · 免费次数每天 5 次不变</p>
+    </div>
+    ${userCard}
+    ${plans.length ? tabs + vipGrid + creditGrid : '<div class="empty"><i>♛</i>会员购买暂未开放</div>'}
+    <h2 class="sec">常见问题</h2>
+    <details><summary>每天能解析几次？</summary><div class="ans">要先登录。登录后每天有公益次数，注册另送体验次数。用完后邀请好友成功解析 1 次，才能再得奖励次数。同一条帖子当天重复打开不占次数。</div></details>
+    <details><summary>为什么有的视频只有几十秒？</summary><div class="ans">那条帖子本身只公开了试看片段，完整版需要在原站解锁。页面会用「试看 / 完整版」标出来。</div></details>
+    <details><summary>下载的 MP4 能直接播吗？</summary><div class="ans">有转码时是 MP4，手机相册能直接打开。没有转码时文件是 TS，用支持 TS 的播放器打开。</div></details>
+    <details><summary>忘记密码怎么办？</summary><div class="ans">登录页点「忘记密码」，用注册时保存的恢复码设置新密码。没有恢复码可以联系客服，或用 Google / X / Telegram 登录。</div></details>
+    <div class="store-trust"><span>SSL 加密</span><span>安全支付</span><span>1V1 支持</span></div>`;
+  const tv = $('#tabVip');
+  const tc = $('#tabCredits');
+  if (tv && tc) {
+    tv.onclick = () => { tv.classList.add('on'); tc.classList.remove('on'); $('#storeVip').style.display = ''; $('#storeCredits').style.display = 'none'; };
+    tc.onclick = () => { tc.classList.add('on'); tv.classList.remove('on'); $('#storeCredits').style.display = ''; $('#storeVip').style.display = 'none'; };
+  }
+  bindBuy();
+}
+
+function viewAbout() {
+  destroyPlayers();
+  const s = CONFIG.stats || {};
+  $('#app').innerHTML = `
+    <div class="back" onclick="location.hash='#/'">‹ 返回首页</div>
+    <div class="head"><h1>关于本站</h1></div>
+    <div class="steps">
+      <div class="step"><h4>产品定位</h4><p>海角解析是面向用户的在线播放服务：把帖子里的视频和图集整理成可直接播放、下载的页面，打开就能看。</p></div>
+      <div class="step"><h4>内容来源</h4><p>内容来自原站公开接口。本站不生产、不落地存储片源，按需拉取并即时播放，版权归原作者与原站所有。</p></div>
+      <div class="step"><h4>服务数据</h4><p>本次运行以来：解析 ${s.resolve || 0} 次（成功 ${s.ok || 0}），解码图片 ${s.img || 0} 张、视频片段 ${s.seg || 0} 个。</p></div>
+      <div class="step"><h4>免责声明</h4><p>请合理使用本服务，勿用于未经授权的商业传播。如涉及侵权，请联系运营处理下架。</p></div>
+      ${supportHtml()}
+    </div>`;
+}
+
+const RANK = { page: 1, limit: 24, sort: 'default', last: null, loading: false };
+
+function rankHash(page) { return page > 1 ? '#/rank/' + page : '#/rank'; }
+
+async function viewRank(page = 1) {
+  destroyPlayers();
+  RANK.page = Math.max(1, page);
+  showErr('');
+  $('#app').innerHTML = `<div class="back" onclick="location.hash='#/'">‹ 返回首页</div>
+    <div class="head"><h1>排行榜</h1>
+      <div class="chips">
+        <span class="chip">按热度排列</span>
+        <span class="chip" id="sortBtn" style="cursor:pointer">切换为按浏览排序</span>
+        <span class="chip" id="rankCount"></span>
+      </div>
+    </div>
+    ${adSlot('rank_top', 'text')}
+    <div class="asec" id="authorSec" style="display:none">
+      <div class="ahead"><h2>热门博主</h2><a href="#/rank/authors">查看全部 ›</a></div>
+      <div class="astrip" id="authorStrip"></div>
+    </div>
+    <div class="ahead" style="margin-top:16px"><h2>热门帖子</h2></div>
+    <div class="grid" id="rankGrid"></div>
+    <div class="pager" id="pager"></div>`;
+  load(true);
+  try {
+    const j = await api(`/api/rank?page=${RANK.page}&limit=${RANK.limit}`);
+    RANK.last = j;
+    paintRank();
+  } catch (e) {
+    showErr('排行榜加载失败：' + e.message);
+  } finally { load(false); }
+  // 博主横排与帖子同页展示：失败也不影响帖子
+  try {
+    const aj = await api('/api/authors');
+    const list = (aj.authors || []).slice(0, 10);
+    if (list.length) {
+      const sec = $('#authorSec'); if (sec) sec.style.display = '';
+      $('#authorStrip').innerHTML = list.map((a, i) => `
+        <div class="acard" data-aid="${esc(a.id)}">
+          <div class="arank2">第 ${i + 1} 名</div>
+          <span class="aav">${esc((a.name || '?').slice(0, 1))}</span>
+          <div class="aname">${esc(a.name || '匿名')}</div>
+          <div class="amet">热度 ${num(a.score)} · ${a.posts} 篇</div>
+        </div>`).join('');
+      document.querySelectorAll('#authorStrip .acard').forEach((el) => { el.onclick = () => { location.hash = '#/rank/author/' + encodeURIComponent(el.dataset.aid); }; });
+    }
+  } catch {}
+}
+
+function rankCardHtml(t) {
+  return `
+    <article class="card" data-pid="${t.pid}">
+      <div class="cv">
+        <div class="ph">▶</div>
+        ${t.cover ? `<img loading="lazy" data-proxy="${esc(stillCover(t.cover))}" data-kind="cover" alt="" onload="this.classList.add('in')">` : ''}
+        <div class="play"><span>▶</span></div>
+        <span class="tag ${Number(t.type) === 1 ? 'pay' : ''}">${Number(t.type) === 1 ? '会员' : '免费'}</span>
+      </div>
+      <div class="bd">
+        <div class="tt">${esc(t.title || '无标题')}</div>
+        <div class="mt"><span>${esc(t.node || '')}</span><span>${num(t.views)} 浏览</span><span>${num(t.comments)} 评论</span></div>
+      </div>
+    </article>`;
+}
+function paintRankPager() {
+  const j = RANK.last || { results: [], hasMore: false };
+  const pg = $('#pager');
+  if (!pg) return;
+  pg.innerHTML = `
+    <button class="pg" id="pgPrev" ${RANK.page <= 1 ? 'disabled' : ''}>上一页</button>
+    <span>第 ${RANK.page} 页</span>
+    <button class="pg" id="pgNext" ${j.hasMore ? '' : 'disabled'}>下一页</button>`;
+  const prev = $('#pgPrev'), next = $('#pgNext');
+  if (prev) prev.onclick = () => { if (RANK.page > 1) location.hash = rankHash(RANK.page - 1); };
+  if (next) next.onclick = () => location.hash = rankHash(RANK.page + 1);
+}
+function paintRank() {
+  const j = RANK.last || { results: [], hasMore: false };
+  let rows = j.results || [];
+  if (RANK.sort === 'views') rows = [...rows].sort((a, b) => (b.views || 0) - (a.views || 0));
+  $('#rankGrid').innerHTML = rows.map(rankCardHtml).join('') || '<div class="empty"><i>◌</i>这一页没有内容</div>';
+  bindCards('#rankGrid');
+
+  const n = j.total || rows.length;
+  const rc = $('#rankCount');
+  if (rc) rc.textContent = n ? `已收录 ${n} 条` : '';
+
+  const sb = $('#sortBtn');
+  if (sb) {
+    sb.textContent = RANK.sort === 'views' ? '切换为按热度排序' : '切换为按浏览排序';
+    sb.onclick = () => { RANK.sort = RANK.sort === 'views' ? 'default' : 'views'; paintRank(); };
+  }
+
+  paintRankPager();
+  let s2 = $('#rankSentinel');
+  if (s2) s2.remove();
+  const pg = $('#pager');
+  if (pg) pg.insertAdjacentHTML('afterend', '<div id="rankSentinel"></div>');
+  observeSentinel('#rankSentinel', () => !RANK.loading && !!(RANK.last && RANK.last.hasMore), loadRankMore);
+}
+async function loadRankMore() {
+  if (RANK.loading || !RANK.last || !RANK.last.hasMore) return;
+  RANK.loading = true;
+  try {
+    const j = await api(`/api/rank?page=${RANK.page + 1}&limit=${RANK.limit}`);
+    let rows = (j.results || []);
+    if (RANK.sort === 'views') rows = [...rows].sort((a, b) => (b.views || 0) - (a.views || 0));
+    RANK.page += 1;
+    RANK.last = j;
+    const grid = $('#rankGrid');
+    if (grid && rows.length) {
+      grid.insertAdjacentHTML('beforeend', rows.map(rankCardHtml).join(''));
+      bindCards('#rankGrid');
+    }
+    paintRankPager();
+    if (!j.hasMore) { const s2 = $('#rankSentinel'); if (s2) s2.remove(); }
+  } catch (e) { /* 失败就停住，不刷屏 */
+  }
+  RANK.loading = false;
+}
+
+async function viewAuthors() {
+  destroyPlayers();
+  showErr('');
+  $('#app').innerHTML = `<div class="back" onclick="location.hash='#/'">‹ 返回首页</div>
+    <div class="head"><h1>排行榜</h1>
+      <div class="chips">
+        <span class="chip tab" onclick="location.hash='#/rank'">热门帖子</span>
+        <span class="chip tab on" onclick="location.hash='#/rank/authors'">热门博主</span>
+      </div>
+      <div class="chips"><span class="chip">按热度综合排 · 热度 = 总浏览 + 点赞 × 1000</span><span class="chip" id="authorCount"></span></div>
+    </div>
+    ${adSlot('rank_top', 'text')}
+    <div class="alist" id="authorList"></div>
+    <div class="empty" id="authorEmpty" style="display:none"><i>◌</i>这一页没有内容</div>`;
+  load(true);
+  try {
+    const j = await api('/api/authors');
+    const list = j.authors || [];
+    const ac = $('#authorCount');
+    if (ac) ac.textContent = `共 ${j.total || list.length} 位 · 取自 ${j.sample || 0} 条热帖`;
+    $('#authorList').innerHTML = list.map((a, i) => `
+      <div class="arow" data-aid="${esc(a.id)}">
+        <span class="arank ${i < 3 ? 'top' : ''}">${i + 1}</span>
+        <span class="aav">${esc((a.name || '?').slice(0, 1))}</span>
+        <div class="ainfo">
+          <div class="aname">${esc(a.name || '匿名')}${a.famous ? '<span class="bdg">海角名人</span>' : ''}${a.vip ? `<span class="bdg vip">VIP${a.vip}</span>` : ''}${a.title ? `<span class="bdg">${esc(a.title)}</span>` : ''}</div>
+          <div class="amet">${a.posts} 篇 · ${num(a.views)} 浏览 · ${num(a.likes)} 点赞 · 代表作：${esc(a.topTitle || '—')}</div>
+        </div>
+        <div class="ascore"><b>${num(a.score)}</b><span>热度</span></div>
+      </div>`).join('');
+    document.querySelectorAll('#authorList .arow').forEach((el) => { el.onclick = () => { location.hash = '#/rank/author/' + encodeURIComponent(el.dataset.aid); }; });
+    if (!list.length) $('#authorEmpty').style.display = '';
+  } catch (e) {
+    showErr('博主榜加载失败：' + e.message);
+  } finally { load(false); }
+}
+
+async function viewAuthorPosts(id) {
+  destroyPlayers();
+  showErr('');
+  $('#app').innerHTML = `<div class="back" onclick="location.hash='#/rank'">‹ 返回排行榜</div>
+    <div class="head"><h1 id="apName">博主的帖子</h1>
+      <div class="chips"><span class="chip" id="apMeta"></span></div>
+    </div>
+    <div class="grid" id="apGrid"></div>`;
+  load(true);
+  try {
+    const j = await api('/api/authors/' + encodeURIComponent(id));
+    const a = j.author || {};
+    const h1 = $('#apName'); if (h1) h1.textContent = (a.name || '博主') + ' 的帖子';
+    const m = $('#apMeta'); if (m) m.textContent = `${j.posts || 0} 篇 · ${num(j.views || 0)} 浏览 · ${num(j.likes || 0)} 点赞`;
+    $('#apGrid').innerHTML = (j.results || []).map(cardHtml).join('') || '<div class="empty"><i>◌</i>这位博主在热榜里没有帖子</div>';
+    bindCards('#apGrid');
+  } catch (e) {
+    showErr('加载失败：' + e.message);
+  } finally { load(false); }
+}
+
+function viewFav() {
+  destroyPlayers();
+  const list = store.get('fav', []);
+  $('#app').innerHTML = `
+    <div class="back" onclick="location.hash='#/'">‹ 返回首页</div>
+    <div class="head"><h1>我的收藏</h1>
+      <div class="chips"><span class="chip">${list.length}${list.length >= FAV_MAX ? ' / ' + FAV_MAX : ''} 条</span>
+        <span class="chip">${USER ? '已同步到账号 · 换设备也能看' : '仅存本机 · 登录后可跨设备同步'}</span></div>
+    </div>
+    ${list.length ? '<div class="grid" id="favGrid"></div><div id="favMoreBox" style="text-align:center;margin:18px 0"><button class="btn g" id="favMore" type="button"></button></div>' : `<div class="empty"><i>☆</i>还没有收藏<br>
+      <span style="font-size:13px">在结果页点「☆ 收藏」就会出现在这里${USER ? '' : '，登录后换手机也能看到'}</span></div>`}`;
+  if (!list.length) return;
+
+  // 2026-12-03：上限提到 500 后不能一次性渲染全部卡片（手机上会明显卡顿），改成分批加载
+  const PAGE = 60;
+  let shown = 0;
+  const box = $('#favGrid');
+  if (!box) return;
+
+  const bindRm = () => {
+    document.querySelectorAll('#favGrid [data-rm]').forEach((b) => {
+      b.onclick = (e) => {
+        e.stopPropagation();
+        store.set('fav', store.get('fav', []).filter((x) => String(x.pid) !== String(b.dataset.rm)));
+        toast('已取消收藏');
+        viewFav();
+      };
+    });
+  };
+  const updateMore = () => {
+    const more = $('#favMore');
+    if (!more) return;
+    const left = store.get('fav', []).length - shown;
+    more.style.display = left > 0 ? '' : 'none';
+    more.textContent = left > 0 ? `加载更多（还有 ${left} 条）` : '';
+  };
+  const repaint = () => {
+    const all = store.get('fav', []);
+    if (shown > all.length) shown = all.length;
+    box.innerHTML = all.slice(0, shown).map((t) => cardHtml(t, { remove: true })).join('');
+    bindCards('#favGrid');
+    bindRm();
+    updateMore();
+  };
+  const paintMore = (n) => {
+    const all = store.get('fav', []);
+    if (shown >= all.length) { updateMore(); return; }
+    shown = Math.min(all.length, shown + (n || PAGE));
+    repaint();
+    // 传完整 all、只补前 shown 条的封面（fillCovers 内部会 store.set 整份，传子集会把收藏截断）
+    fillCovers(all, 'fav', shown).then((changed) => { if (changed) repaint(); });
+  };
+
+  paintMore(PAGE);
+  const more = $('#favMore');
+  if (more) more.onclick = () => paintMore(PAGE);
+}
+
+const SEARCH = { kw: '', page: 1, last: null, loading: false };
+const searchHash = (kw, page) => '#/search/' + encodeURIComponent(kw) + (page > 1 ? '/' + page : '');
+
+async function run(input) {
+  if (!input) return;
+  const isKw = !/\d{5,}/.test(input) && !/^https?:\/\//i.test(input);
+  if (!isKw) { location.hash = '#/p/' + encodeURIComponent(input); return; }
+  // 搜索走 hash 路由：以前直接渲染、不改 hash，地址栏一直是 #/，点“返回首页”设 hash='#/' 不触发
+  // hashchange，首页永远刷不出来；翻页也一样。改成路由后返回、翻页、前进后退都正常。
+  const target = searchHash(input, 1);
+  if (location.hash === target) { SEARCH.kw = input; SEARCH.page = 1; doSearch(); }
+  else location.hash = target;
+}
+
+async function doSearch() {
+  showErr(''); load(true);
+  $('#app').innerHTML = `<div class="back" onclick="location.hash='#/'">‹ 返回首页</div><div id="searchOut"></div>`;
+  try {
+    const j = await api('/api/search?kw=' + encodeURIComponent(SEARCH.kw) + '&page=' + SEARCH.page);
+    SEARCH.last = j;
+    const rows = (j.results || []).filter((t) => t.hasVideo);
+    $('#searchOut').innerHTML = `
+      <div class="head"><h1>「${esc(SEARCH.kw)}」的搜索结果</h1>
+        <div class="chips"><span class="chip">第 ${SEARCH.page} 页 · ${rows.length} 条带视频</span></div></div>
+      <div class="grid" id="sr">${rows.map(cardHtml).join('') || '<div class="empty"><i>◌</i>这一页没有带视频的结果，换个词或翻页试试</div>'}</div>
+      <div class="pager" id="spager"></div>
+      <div id="searchSentinel"></div>`;
+    bindCards('#sr');
+    paintSearchPager(j);
+    observeSentinel('#searchSentinel', () => !SEARCH.loading && !!(SEARCH.last && SEARCH.last.hasMore), loadSearchMore);
+  } catch (e) {
+    showErr('搜索失败：' + e.message);
+  } finally { load(false); }
+}
+
+function paintSearchPager(j) {
+  const pg = $('#spager');
+  if (!pg) return;
+  pg.innerHTML = `
+        <button class="pg" id="spPrev" ${SEARCH.page <= 1 ? 'disabled' : ''}>上一页</button>
+        <span>第 ${SEARCH.page} 页</span>
+        <button class="pg" id="spNext" ${j.hasMore ? '' : 'disabled'}>下一页</button>`;
+  const prev = $('#spPrev'), next = $('#spNext');
+  if (prev) prev.onclick = () => { if (SEARCH.page > 1) location.hash = searchHash(SEARCH.kw, SEARCH.page - 1); };
+  if (next) next.onclick = () => { if (j.hasMore) location.hash = searchHash(SEARCH.kw, SEARCH.page + 1); };
+}
+async function loadSearchMore() {
+  if (SEARCH.loading || !SEARCH.last || !SEARCH.last.hasMore) return;
+  SEARCH.loading = true;
+  try {
+    const j = await api('/api/search?kw=' + encodeURIComponent(SEARCH.kw) + '&page=' + (SEARCH.page + 1));
+    const rows = (j.results || []).filter((t) => t.hasVideo);
+    SEARCH.page += 1;
+    SEARCH.last = j;
+    const box = $('#sr');
+    if (box && rows.length) {
+      box.insertAdjacentHTML('beforeend', rows.map(cardHtml).join(''));
+      bindCards('#sr');
+    }
+    paintSearchPager(j);
+    if (!j.hasMore) { const s2 = $('#searchSentinel'); if (s2) s2.remove(); }
+  } catch (e) { /* 失败就停住，不刷屏 */
+  }
+  SEARCH.loading = false;
+}
+const PROVIDER_NAME = { password: '账号密码', google: 'Google', x: 'X', telegram: 'Telegram' };
+const ORDER_STATUS = { pending: '待确认', paid: '已开通', rejected: '已拒绝' };
+const WD_STATUS = { pending: '待打款', paid: '已打款', rejected: '已驳回' };
+const dayStr = (s) => (s ? String(s).slice(0, 10) : '—');
+const daysLeft = (s) => Math.max(0, Math.ceil(((Date.parse(s || '') || 0) - Date.now()) / 86400000));
+function avatarHtml(u, size) {
+  const name = (u && (u.name || u.username)) || '?';
+  const style = size ? ` style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px"` : '';
+  return u && u.avatar
+    ? `<span class="av"${style}><img src="${esc(u.avatar)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>`
+    : `<span class="av"${style}>${esc(name.slice(0, 1).toUpperCase())}</span>`;
+}
+
+function plansHtml(me) {
+  const plans = CONFIG.plans || [];
+  const pay = CONFIG.pay || {};
+  if (!plans.length) return '<div class="empty"><i>♛</i>会员购买暂未开放</div>';
+  const hot = plans.length > 1 ? plans[Math.min(1, plans.length - 1)].id : '';
+  return `<div class="plans">${plans.map((p) => {
+    const per = p.days >= 3650 ? '永久有效' : (p.credits > 0 ? `不限时间 · ${p.credits} 次` : (p.days >= 30 ? `${p.days} 天 · 约 ${(p.price / (p.days / 30)).toFixed(1)} 元 / 月` : `${p.days} 天 · 约 ${(p.price / p.days).toFixed(1)} 元 / 天`));
+    return `<div class="plan ${p.id === hot ? 'hot' : ''}">
+      ${p.id === hot ? '<span class="ribbon">推荐</span>' : ''}
+      <b>${esc(p.name)}</b>
+      <div class="price">${p.price}<small> 元</small></div>
+      <div class="per">${per}</div>
+      <p>${esc(p.desc || (p.unlimited ? '会员期间解析不限次数' : `每天 ${p.dailyQuota} 次`))}</p>
+      <div class="acts">
+        ${me
+          ? `${pay.epay ? `<div class="sgbtns"><button class="btn" data-buy="${esc(p.id)}" data-method="epay" data-type="alipay">支付宝</button><button class="btn" data-buy="${esc(p.id)}" data-method="epay" data-type="wxpay">微信支付</button></div>` : ''}
+             ${pay.manual ? `<button class="btn ${pay.epay ? 'g' : ''} w" data-buy="${esc(p.id)}" data-method="manual">${esc(pay.manualTitle || '转账购买')}</button>` : ''}`
+          : `<button class="btn g w" data-needlogin>登录后购买</button>`}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function bindBuy() {
+  document.querySelectorAll('[data-needlogin]').forEach((b) => b.onclick = () => {
+    toast('购买会员需要先登录，会员记在账号上不会丢');
+    const f = $('#auName');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (f) setTimeout(() => f.focus(), 300);
+  });
+  document.querySelectorAll('[data-buy]').forEach((b) => b.onclick = async () => {
+    b.disabled = true;
+    try {
+      const j = await api('/api/orders', { method: 'POST', body: { planId: b.dataset.buy, method: b.dataset.method, payType: b.dataset.type || '' } });
+      if (j.qrcode) { showPayQR(j); return; }
+      if (j.payUrl) { location.href = j.payUrl; return; }
+      toast('订单已提交，付款后等运营确认');
+      viewProfile();
+    } catch (e) {
+      if (e.code === 'NEED_LOGIN') { USER = null; paintUser(); toast('购买会员需要先登录'); viewLogin(); return; }
+      toast(e.message);
+    } finally { b.disabled = false; }
+  });
+}
+
+let payTimer = null;
+function closePayGate() {
+  if (payTimer) { clearInterval(payTimer); payTimer = null; }
+  $('#paygate').classList.remove('show');
+}
+async function checkPayPaid(orderId) {
+  try {
+    const r = await api('/api/orders/mine');
+    const o = (r.items || []).find((x) => x.id === orderId);
+    return !!(o && o.status === 'paid');
+  } catch (e) { return false; }
+}
+let _qrLoading = null;
+function ensureQRCode() {
+  if (typeof qrcode === 'function') return Promise.resolve(true);
+  if (_qrLoading) return _qrLoading;
+  _qrLoading = new Promise((res) => {
+    const s = document.createElement('script');
+    s.src = '/qrcode.js';
+    s.onload = () => res(typeof qrcode === 'function');
+    s.onerror = () => res(false);
+    document.head.appendChild(s);
+  });
+  return _qrLoading;
+}
+function drawPayQR(text) {
+  try {
+    const qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    $('#payQR').src = qr.createDataURL(6, 8);
+    return true;
+  } catch (e) { $('#payQR').src = ''; return false; }
+}
+function showPayQR(j) {
+  const app = j.payType === 'wxpay' ? '微信' : '支付宝';
+  const typeName = j.payType === 'wxpay' ? '微信支付' : (j.payType === 'qqpay' ? 'QQ 钱包' : '支付宝');
+  $('#payTitle').textContent = '扫码支付 · ' + typeName;
+  $('#payInfo').innerHTML = '套餐 <b>' + esc(j.order.planName) + '</b>，金额 <b>' + j.order.amount + ' 元</b>';
+  $('#payStat').textContent = '正在加载支付二维码…';
+  ensureQRCode().then((ok) => {
+    if (ok && drawPayQR(j.qrcode)) {
+      $('#payStat').textContent = '请用手机' + app + '扫码付款，付款后自动开通';
+    } else {
+      $('#payQR').src = '';
+      $('#payStat').textContent = '二维码加载失败，请点“跳转支付”完成付款，或复制下方链接到' + app + '打开';
+      const info = $('#payInfo');
+      if (info && j.payUrl) info.innerHTML += '<br><span style="font-size:12px;word-break:break-all">支付链接：' + esc(j.payUrl) + '</span>';
+    }
+  });
+  const box = $('#paygate');
+  box.classList.add('show');
+  if (payTimer) clearInterval(payTimer);
+  let waited = 0;
+  payTimer = setInterval(async () => {
+    waited += 3;
+    if (await checkPayPaid(j.order.id)) {
+      clearInterval(payTimer); payTimer = null;
+      $('#payStat').textContent = '支付成功，会员已开通';
+      toast('支付成功，会员已开通');
+      setTimeout(() => { closePayGate(); viewProfile(); }, 1200);
+      return;
+    }
+    if (waited >= 300) { clearInterval(payTimer); payTimer = null; $('#payStat').textContent = '已停止自动查询，若已付款请点“我已支付”刷新'; }
+  }, 3000);
+  $('#payJump').onclick = () => { window.open(j.payUrl, '_blank'); };
+  $('#payCheck').onclick = async () => {
+    $('#payStat').textContent = '正在查询支付状态…';
+    if (await checkPayPaid(j.order.id)) {
+      clearInterval(payTimer); payTimer = null;
+      $('#payStat').textContent = '支付成功，会员已开通';
+      toast('支付成功，会员已开通');
+      setTimeout(() => { closePayGate(); viewProfile(); }, 1200);
+    } else {
+      $('#payStat').textContent = '还没查到付款记录，付完请稍等几秒再点';
+    }
+  };
+  $('#payClose').onclick = () => { closePayGate(); };
+  box.onclick = (e) => { if (e.target === box) closePayGate(); };
+}
+
+function authBanner() {
+  const flag = qs.get('auth');
+  const msg = qs.get('msg') || '';
+  if (flag || qs.get('pay')) history.replaceState(null, '', location.pathname + location.hash);
+  if (flag === 'fail') return `<div class="err show">${esc(msg || '登录失败')}</div>`;
+  if (qs.get('pay')) return '<div class="notice show"><span class="txt">已从支付页返回，到账后会员自动开通，可以在下面查看订单状态</span></div>';
+  return '';
+}
+
+function openMe() {
+  if (location.hash === '#/me') viewProfile(USER);
+  else location.hash = '#/me';
+}
+
+async function loadMe() {
+  try { USER = (await (await fetch('/api/auth/me')).json()).user || null; } catch { USER = null; }
+  paintUser();
+  if (USER) await pullLibrary();
+  return USER;
+}
+
+// 从机器人里点开网站时（WebApp），TG 自带已签名的用户身份，直接登录，不用输手机号
+async function tgWebAppLogin() {
+  try {
+    const wa = window.Telegram && window.Telegram.WebApp;
+    if (!wa || !wa.initData) return false;
+    wa.ready(); wa.expand();
+    const j = await api('/api/auth/telegram/webapp', { method: 'POST', body: { initData: wa.initData } });
+    if (j.user) { USER = j.user; paintUser(); await pullLibrary(); return true; }
+  } catch {}
+  return false;
+}
+
+// 机器人中转登录：点一下 -> 跳 TG 机器人点“确认登录” -> 本页自动登录（不用输手机号）
+let tgLinkTimer = null;
+function stopTgLink() { if (tgLinkTimer) { clearInterval(tgLinkTimer); tgLinkTimer = null; } }
+function clearTgLinkBox() {
+  const box = $('#tgLinkBox');
+  if (box) box.innerHTML = '';
+}
+async function tgLinkLogin(boxEl, onDone) {
+  const box = boxEl || $('#tgLinkBox');
+  if (!box) return;
+  try {
+    const j = await api('/api/auth/telegram/link-request', { method: 'POST', body: {} });
+    const token = j.token;
+    const deadline = Date.now() + 300000;
+    box.innerHTML = `<div style="text-align:center;padding:6px 0">
+      <a class="btn w" href="${esc(j.url)}" target="_blank" rel="noopener" style="background:#26A5E4;display:block">打开 Telegram 确认登录</a>
+      <div class="fnote" style="margin-top:8px">点开后在机器人里点“确认登录”，这里会自动登录（<span id="tgLinkCount">5:00</span> 内有效）</div>
+      <div class="fnote"><a href="#" id="tgLinkCancel" style="color:var(--muted)">取消</a></div>
+    </div>`;
+    const cancel = $('#tgLinkCancel');
+    if (cancel) cancel.onclick = (e) => { e.preventDefault(); stopTgLink(); box.innerHTML = ''; };
+    clearInterval(tgLinkTimer);
+    tgLinkTimer = setInterval(async () => {
+      const left = Math.max(0, deadline - Date.now());
+      const el = $('#tgLinkCount');
+      if (el) el.textContent = Math.floor(left / 60000) + ':' + String(Math.floor((left % 60000) / 1000)).padStart(2, '0');
+      if (left <= 0) { stopTgLink(); clearTgLinkBox(); toast('登录请求已过期，重新点一次'); return; }
+      try {
+        const s = await api('/api/auth/telegram/link-status?token=' + encodeURIComponent(token));
+        if (s.status === 'done' && s.user) {
+          stopTgLink();
+          USER = s.user; paintUser(); await pullLibrary();
+          if (onDone) onDone(s.user);
+          else { toast('登录成功'); openMe(); }
+        }
+      } catch (e) {
+        if (/不存在|过期/.test(e.message || '')) { stopTgLink(); box.innerHTML = ''; toast('登录请求已过期，重新点一次'); }
+        else if (/已绑定到其他账号/.test(e.message || '')) { stopTgLink(); box.innerHTML = ''; toast(e.message); }
+      }
+    }, 2000);
+  } catch (e) { toast(e.message || '发起失败，稍后再试'); }
+}
+
+// 首页悬浮“绑定TG”：已登录账号点一下，在机器人里确认，就把 TG 号绑到当前账号上
+function closeTgBind() {
+  stopTgLink();
+  const box = $('#tgBindBox');
+  if (box) box.innerHTML = '';
+  const gate = $('#tgBindGate');
+  if (gate) gate.classList.remove('show');
+}
+function openTgBind() {
+  if (!USER) { toast('请先登录账号，再绑定 Telegram'); location.hash = '#/login'; return; }
+  if (USER.providers && USER.providers.includes('telegram')) { toast('已绑定 Telegram'); return; }
+  const gate = $('#tgBindGate');
+  if (!gate) return;
+  gate.classList.add('show');
+  tgLinkLogin($('#tgBindBox'), () => { closeTgBind(); toast('绑定成功'); });
+}
+function supportHtml() {
+  const s = CONFIG.support || {};
+  const lines = [];
+  if (s.telegram) lines.push(`Telegram：<a href="https://t.me/${esc(s.telegram)}" target="_blank" rel="noopener">@${esc(s.telegram)}</a>`);
+  if (s.qq) lines.push(`QQ：${esc(s.qq)}`);
+  if (s.email) lines.push(`邮箱：<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`);
+  if (s.hours) lines.push(`在线时间：${esc(s.hours)}`);
+  if (s.text || CONFIG.contact) lines.push(esc(s.text || CONFIG.contact));
+  if (!lines.length) return '';
+  return `<div class="help"><b style="color:var(--text)">联系客服</b><div style="margin-top:6px">${lines.join('<br>')}</div></div>`;
+}
+
+function showRecoverCodes(codes, done) {
+  const old = document.getElementById('recGate');
+  if (old) old.remove();
+  const box = document.createElement('div');
+  box.className = 'sgate show';
+  box.id = 'recGate';
+  box.innerHTML = `<div class="sgbox">
+    <h3>请保存登录恢复码</h3>
+    <p>忘记密码时，用用户名 + 其中一条恢复码设置新密码。只显示这一次，关了就看不到了。</p>
+    <div class="codes">${codes.map((c) => `<b>${esc(c)}</b>`).join('')}</div>
+    <div class="sgbtns"><button class="btn g" type="button" id="recCopy">复制全部</button>
+      <button class="btn" type="button" id="recOk">我已保存</button></div>
+  </div>`;
+  document.body.appendChild(box);
+  box.querySelector('#recCopy').onclick = async () => {
+    try { await navigator.clipboard.writeText(codes.join('\n')); toast('已复制'); } catch { toast('复制失败，请手动抄下来'); }
+  };
+  box.querySelector('#recOk').onclick = () => { box.remove(); if (done) done(); };
+}
+
+async function viewMe() {
+  destroyPlayers();
+  const me = await loadMe();
+  if (me) return viewProfile(me);
+  return viewLogin();
+}
+
+async function viewLogin(initial) {
+  destroyPlayers();
+  if (USER) { openMe(); return; }
+  const flags = CONFIG.auth || {};
+  const banner = authBanner();
+  let mode = initial === 'reg' && flags.register !== false ? 'reg' : 'login';
+  if (initial === 'recover') mode = 'recover';
+  $('#app').innerHTML = `
+    ${banner}
+    <div class="auth">
+      <div class="pitch">
+        <h2>登录${esc(CONFIG.siteName || '海角解析')}</h2>
+        <p>解析需要先登录。买会员需要登录，会员记在账号上。</p>
+        <ul>
+          <li><i>♛</i><span>会员期间解析不限次数，不再占用每日公益次数</span></li>
+          <li><i>⇄</i><span>换手机、换浏览器、清缓存，登录后会员都还在</span></li>
+          <li><i>☰</i><span>订单和到期时间都在个人中心，一眼能看到</span></li>
+        </ul>
+        <div class="free">注册免费，登录后每天公益 ${(QUOTA && QUOTA.daily) || 3} 次，用完可邀请好友再得次数。</div>
+      </div>
+      <div class="form">
+        <div class="seg">
+          <button type="button" data-mode="login">登录</button>
+          ${flags.register !== false ? '<button type="button" data-mode="reg">注册</button>' : ''}
+        </div>
+        <form id="authForm" autocomplete="on">
+          <label class="fld"><span>用户名</span>
+            <input id="auName" maxlength="20" autocomplete="username" placeholder="3-20 位字母、数字或中文"></label>
+          <label class="fld" id="auCodeRow" style="display:none"><span>恢复码</span>
+            <input id="auCode" maxlength="20" autocomplete="off" placeholder="ABCD-EF12"></label>
+          <label class="fld" id="auPassRow"><span>密码</span>
+            <input id="auPass" type="password" maxlength="72" autocomplete="current-password" placeholder="至少 6 位"></label>
+          <label class="fld" id="auPass2Row" style="display:none"><span>确认密码</span>
+            <input id="auPass2" type="password" maxlength="72" autocomplete="new-password" placeholder="再输一次"></label>
+          <button class="btn w" id="auSubmit" type="submit">登录</button>
+          <div class="ferr" id="auErr"></div>
+        </form>
+        <div class="fnote" id="auForgotWrap"><button type="button" id="auForgot">忘记密码</button></div>
+        <div id="oauthWrap"></div>
+        <div id="tgLinkBox"></div>
+        <div class="fnote">登录即表示同意本站<a href="#/about" style="color:var(--acc)">服务条款</a></div>
+      </div>
+    </div>`;
+
+  const paint = () => {
+    document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === mode));
+    $('#auSubmit').textContent = mode === 'reg' ? '注册并登录' : (mode === 'recover' ? '重置密码并登录' : '登录');
+    $('#auPass2Row').style.display = (mode === 'reg' || mode === 'recover') ? '' : 'none';
+    $('#auCodeRow').style.display = mode === 'recover' ? '' : 'none';
+    $('#auPassRow').querySelector('span').textContent = mode === 'recover' ? '新密码' : '密码';
+    $('#auPass').setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+    $('#auForgotWrap').style.display = mode === 'login' ? '' : 'none';
+    const ow = $('#oauthWrap');
+    if (ow) ow.style.display = mode === 'recover' ? 'none' : '';
+    $('#auErr').textContent = '';
+  };
+  document.querySelectorAll('[data-mode]').forEach((b) => b.onclick = () => { mode = b.dataset.mode; paint(); });
+  const forgot = $('#auForgot');
+  if (forgot) forgot.onclick = () => { mode = 'recover'; paint(); };
+  paint();
+
+  $('#authForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const err = $('#auErr');
+    const username = $('#auName').value.trim();
+    const password = $('#auPass').value;
+    err.textContent = '';
+    if (!username || !password) { err.textContent = '请填写用户名和密码'; return; }
+    if ((mode === 'reg' || mode === 'recover') && password !== $('#auPass2').value) { err.textContent = '两次密码不一样'; return; }
+    if (mode === 'recover' && !$('#auCode').value.trim()) { err.textContent = '请填写恢复码'; return; }
+    const btn = $('#auSubmit');
+    btn.disabled = true;
+    try {
+      const url = mode === 'reg' ? '/api/auth/register' : (mode === 'recover' ? '/api/auth/recover' : '/api/auth/login');
+      const body = mode === 'recover'
+        ? { username, code: $('#auCode').value.trim(), password }
+        : { username, password };
+      const j = await api(url, { method: 'POST', body });
+      if (j.ok === false) throw new Error(j.error || '失败');
+      USER = j.user; paintUser();
+      await pullLibrary();
+      const go = () => { toast(mode === 'reg' ? '注册成功' : (mode === 'recover' ? '密码已重置' : '登录成功')); openMe(); };
+      if (j.recoverCodes && j.recoverCodes.length) showRecoverCodes(j.recoverCodes, go);
+      else go();
+    } catch (ex) { err.textContent = ex.message; }
+    finally { btn.disabled = false; }
+  };
+
+  const ICO = {
+    google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0f1419" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>',
+  };
+  $('#oauthWrap').innerHTML = `<div class="or">或者用第三方账号</div><div class="oauth">
+    <a href="/api/auth/google/start">${ICO.google}Google</a>
+    <a href="/api/auth/x/start">${ICO.x}X</a>
+    <a href="/api/auth/telegram/start" id="tgOauthBtn">${ICO.telegram}Telegram</a>
+  </div>`;
+  const tgOauthBtn = $('#tgOauthBtn');
+  if (tgOauthBtn) tgOauthBtn.onclick = (e) => { e.preventDefault(); tgLinkLogin(); };
+}
+
+async function viewProfile(me) {
+  destroyPlayers();
+  me = me || await loadMe();
+  if (!me) { if (location.hash === '#/login') viewLogin(); else location.hash = '#/login'; return; }
+  let orders = [];
+  try { orders = (await api('/api/orders/mine')).items || []; } catch {}
+  let wds = [];
+  try { wds = (await api('/api/member/withdrawals')).items || []; } catch {}
+  try {
+    const q = await (await fetch('/api/quota')).json();
+    QUOTA = Object.assign(QUOTA, q);
+  } catch {}
+  const banner = authBanner();
+  const m = me.member || {};
+  const vip = !!m.active;
+  const pay = CONFIG.pay || {};
+  const pending = orders.find((o) => o.status === 'pending');
+  const left = daysLeft(m.until);
+  const quotaText = QUOTA.enabled === false ? '不限' : `${QUOTA.left ?? '—'} / ${(QUOTA.daily || 0) + (QUOTA.bonus || 0)}`;
+  const providers = (me.providers || []).map((p) => PROVIDER_NAME[p] || p);
+
+  $('#app').innerHTML = `
+    ${banner}
+    <div class="prof ${vip ? 'vip' : ''}">
+      ${avatarHtml(me)}
+      <div class="grow">
+        <h1>${esc(me.name || me.username)}</h1>
+        <div class="sub">@${esc(me.username)}${me.email ? ' · ' + esc(me.email) : ''}</div>
+        <div class="tags">
+          <span>${vip ? '♛ ' + esc(m.planName || '会员') : '普通用户'}</span>
+          ${providers.map((p) => `<span>${esc(p)}</span>`).join('')}
+        </div>
+      </div>
+      <button class="btn g out" id="logoutBtn" type="button">退出登录</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">会员状态</div><div class="v">${vip ? '已开通' : '未开通'}</div><div class="s">${vip ? esc(m.planName || '') : '开通后不限次数'}</div></div>
+      <div class="kpi"><div class="k">到期时间</div><div class="v">${vip ? (m.permanent ? '永久' : dayStr(m.until)) : '—'}</div><div class="s">${vip ? (m.permanent ? '永久有效' : `还剩 ${left} 天`) : '暂无'}</div></div>
+      <div class="kpi"><div class="k">${vip ? '今日解析次数' : '今日公益次数'}</div>
+        <div class="v">${vip ? (m.unlimited ? '不限' : `${m.left} / ${m.daily}`) : quotaText}</div>
+        <div class="s">${vip ? '会员解析不扣公益次数' : '每天 0 点重置'}</div></div>
+      <div class="kpi"><div class="k">订单</div><div class="v">${orders.length}</div><div class="s">${pending ? '1 笔待确认' : '全部已处理'}</div></div>
+    </div>
+
+    ${pending ? `<div class="paybox">
+      <h3>待确认订单 · ${esc(pending.planName)} · ${pending.amount} 元</h3>
+      <div style="font-size:12.5px;color:#93370d">订单号 ${esc(pending.id)} · ${esc(String(pending.createdAt || '').replace('T', ' ').slice(0, 16))}</div>
+      ${pending.method === 'manual' && pay.manualText ? `<pre>${esc(pay.manualText)}</pre>` : ''}
+      ${pending.method === 'manual' ? `<div class="inl">
+        <input id="payNote" placeholder="付款后填写备注，例如转账单号、付款账号后四位" value="${esc(pending.note || '')}" maxlength="120">
+        <button class="btn g" id="noteBtn" type="button">提交备注</button></div>
+        <div style="font-size:12.5px;color:#93370d;margin-top:8px">运营确认到账后会员才会开通，提交备注不会自动开通。</div>`
+        : '<div style="font-size:12.5px;color:#93370d;margin-top:8px">支付完成后会自动开通，稍后刷新这个页面即可。</div>'}
+      ${(CONFIG.support && CONFIG.support.any) ? '<div style="font-size:12.5px;color:#93370d;margin-top:8px">长时间未到账，到页面底部「联系客服」。</div>' : ''}
+    </div>` : ''}
+
+    <div class="pgrid">
+      <div class="pcard">
+        <h3>账号资料</h3>
+        <div class="line"><span>用户名</span><b>${esc(me.username)}</b></div>
+        <div class="line"><span>登录方式</span><b>${esc(providers.join('、') || '—')}</b></div>
+        <div class="line"><span>注册时间</span><b>${dayStr(me.createdAt)}</b></div>
+        <div class="line"><span>最近登录</span><b>${esc(String(me.lastLoginAt || '').replace('T', ' ').slice(0, 16) || '—')}</b></div>
+        <div style="margin-top:12px;font-size:12.5px;color:var(--dim)">昵称</div>
+        <div class="inl"><input id="pfName" maxlength="24" value="${esc(me.name || '')}"><button class="btn g" id="pfSave" type="button">保存</button></div>
+      </div>
+      <div class="pcard">
+        <h3>${me.hasPassword ? '修改密码' : '设置密码'}</h3>
+        <p style="font-size:12.5px;color:var(--dim);margin:0 0 6px">${me.hasPassword ? '改完后其他设备会退出登录。' : '你是第三方登录的，设置密码后也可以用用户名登录。'}</p>
+        ${me.hasPassword ? '<div class="inl"><input id="pwOld" type="password" placeholder="原密码" autocomplete="current-password"></div>' : ''}
+        <div class="inl"><input id="pwNew" type="password" placeholder="新密码，至少 6 位" autocomplete="new-password"></div>
+        <div class="inl"><input id="pwNew2" type="password" placeholder="再输一次新密码" autocomplete="new-password">
+          <button class="btn g" id="pwSave" type="button">保存</button></div>
+        <div class="ferr" id="pwErr"></div>
+        <button class="btn g" id="recBtn" type="button" style="margin-top:12px;width:100%">生成登录恢复码</button>
+      </div>
+      <div class="pcard">
+        <h3>邀请分成</h3>
+        <div class="line"><span>分成余额</span><b>¥${(m.commissionBalance || 0).toFixed(2)}</b></div>
+        <div class="line"><span>累计分成</span><b>¥${(m.commissionTotal || 0).toFixed(2)}</b></div>
+        <div class="line"><span>邀请人数</span><b>${m.referralCount || 0} 人</b></div>
+        <div class="line"><span>分成比例</span><b>${Math.round((m.referralRate || 0) * 100)}%</b></div>
+        <p style="font-size:12.5px;color:var(--dim);margin:8px 0 6px">好友通过你的邀请链接买会员，你拿订单金额的 ${Math.round((m.referralRate || 0) * 100)}%。满 ${m.referralMinWithdraw || 50} 元可提现到支付宝，运营打款后到账。</p>
+        <div class="inl"><input id="wdAmt" type="number" min="0" step="0.01" placeholder="提现金额（元）"></div>
+        <div class="inl"><input id="wdAli" placeholder="收款支付宝账号" maxlength="120"></div>
+        <button class="btn g" id="wdBtn" type="button" style="width:100%">申请提现</button>
+        <div class="ferr" id="wdErr"></div>
+        ${m.commissions && m.commissions.length ? `<div style="margin-top:10px;font-size:12.5px;color:var(--dim)">最近分成</div>${m.commissions.slice(0, 5).map((c) => `<div class="line"><span>${esc(c.fromName || '好友')} · ${esc(String(c.at || '').slice(0, 10))}</span><b>+¥${Number(c.amount || 0).toFixed(2)}</b></div>`).join('')}` : ''}
+        ${wds.length ? `<div style="margin-top:10px;font-size:12.5px;color:var(--dim)">提现记录</div>${wds.slice(0, 5).map((w) => `<div class="line"><span>¥${Number(w.amount || 0).toFixed(2)} · ${esc(w.alipay || '')}</span><b>${WD_STATUS[w.status] || esc(w.status)}</b></div>`).join('')}` : ''}
+      </div>
+    </div>
+    ${supportHtml()}
+
+    <h2 class="sec">${vip ? (m.permanent ? '会员' : '续费会员') : '开通会员'}</h2>
+    ${vip && !m.permanent ? '<p style="color:var(--dim);font-size:13px;margin:-6px 0 12px">续费的天数会接在现在的到期时间后面，不会浪费。</p>' : ''}
+    ${vip && m.permanent ? '<p style="color:var(--dim);font-size:13px;margin:-6px 0 12px">您已是永久会员，无需续费。</p>' : plansHtml(me)}
+
+    <h2 class="sec">我的订单</h2>
+    ${orders.length ? `<div class="olist">${orders.map((o) => `
+      <div class="orow">
+        <div class="grow"><b>${esc(o.planName)}</b> · ${o.amount} 元
+          <small>${esc(o.id)} · ${esc(String(o.createdAt || '').replace('T', ' ').slice(0, 16))}${o.method === 'epay' ? ' · 在线支付' : ' · 转账'}</small></div>
+        <span class="st ${esc(o.status)}">${ORDER_STATUS[o.status] || esc(o.status)}</span>
+      </div>`).join('')}</div>` : '<div class="empty"><i>☰</i>还没有订单</div>'}`;
+
+  $('#logoutBtn').onclick = async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    USER = null; paintUser(); paintQuota(); toast('已退出登录');
+    location.hash = '#/';
+  };
+  $('#pfSave').onclick = async () => {
+    try {
+      const j = await api('/api/auth/profile', { method: 'POST', body: { name: $('#pfName').value.trim() } });
+      if (j.ok === false) throw new Error(j.error);
+      USER = j.user; paintUser(); toast('昵称已保存'); viewProfile(USER);
+    } catch (e) { toast(e.message); }
+  };
+  $('#pwSave').onclick = async () => {
+    const err = $('#pwErr');
+    err.textContent = '';
+    const next = $('#pwNew').value;
+    if (next !== $('#pwNew2').value) { err.textContent = '两次新密码不一样'; return; }
+    try {
+      const j = await api('/api/auth/password', { method: 'POST', body: { old: $('#pwOld') ? $('#pwOld').value : '', next } });
+      if (j.ok === false) throw new Error(j.error);
+      USER = j.user; toast('密码已保存'); viewProfile(USER);
+    } catch (e) { err.textContent = e.message; }
+  };
+  const recBtn = $('#recBtn');
+  if (recBtn) recBtn.onclick = async () => {
+    const pw = me.hasPassword ? prompt('生成新的恢复码会作废旧的。请输入当前密码：') : '';
+    if (me.hasPassword && !pw) return;
+    try {
+      const j = await api('/api/auth/recovery-codes', { method: 'POST', body: { password: pw || '' } });
+      if (j.ok === false) throw new Error(j.error);
+      showRecoverCodes(j.recoverCodes || []);
+    } catch (e) { toast(e.message); }
+  };
+  const noteBtn = $('#noteBtn');
+  if (noteBtn) noteBtn.onclick = async () => {
+    try {
+      const j = await api('/api/orders/note', { method: 'POST', body: { id: pending.id, note: $('#payNote').value.trim() } });
+      if (j.ok === false) throw new Error(j.error);
+      toast('备注已提交，等运营确认');
+    } catch (e) { toast(e.message); }
+  };
+  const wdBtn = $('#wdBtn');
+  if (wdBtn) wdBtn.onclick = async () => {
+    const err = $('#wdErr');
+    err.textContent = '';
+    try {
+      const j = await api('/api/member/withdraw', { method: 'POST', body: { amount: Number($('#wdAmt').value), alipay: $('#wdAli').value.trim() } });
+      if (j.ok === false) throw new Error(j.error);
+      toast('提现申请已提交，等运营打款');
+      const fresh = await loadMe();
+      if (fresh) { USER = fresh; viewProfile(USER); }
+    } catch (e) { err.textContent = e.message; }
+  };
+  bindBuy();
+}
+
+function setCanon(url) {
+  let l = document.querySelector('link[rel="canonical"]');
+  if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l); }
+  l.href = url;
+}
+function route() {
+  stopTgLink();
+  let h = location.hash.replace(/^#/, '');
+  const portal = { '/login': '/#/login', '/register': '/#/login', '/store': '/#/store', '/me': '/#/me' };
+  if (portal[h]) { location.replace(portal[h]); return; }
+  if (!h) {
+    const m = location.pathname.match(/^\/p\/([\w-]+)$/);
+    h = m ? '/p/' + m[1] : '/';
+  }
+  document.querySelectorAll('[data-nav]').forEach((a) => a.classList.remove('on'));
+  showErr('');
+  paintAdBar();
+  const mark = (name) => document.querySelectorAll(`[data-nav="${name}"]`).forEach((a) => a.classList.add('on'));
+  if (h === '/' || h === '') { mark('home'); setCanon('https://haijiaotool.cc/'); viewHome(); }
+  else if (h.startsWith('/p/')) { mark('home'); setCanon('https://haijiaotool.cc/p/' + encodeURIComponent(decodeURIComponent(h.slice(3)))); viewResult(decodeURIComponent(h.slice(3))); }
+  else if (h === '/rank/authors') { mark('rank'); viewAuthors(); }
+  else if (h.startsWith('/rank/author/')) { mark('rank'); viewAuthorPosts(decodeURIComponent(h.slice(13))); }
+  else if (h === '/rank' || h.startsWith('/rank/')) {
+    mark('rank');
+    viewRank(Math.max(1, Number(h.split('/')[2]) || 1));
+  }
+  else if (h.startsWith('/search/')) {
+    mark('home');
+    const parts = h.split('/').filter(Boolean); // ['search', 关键词, 页码?]
+    const kw = decodeURIComponent(parts[1] || '');
+    if (!kw) { location.hash = '#/'; }
+    else { SEARCH.kw = kw; SEARCH.page = Math.max(1, Number(parts[2]) || 1); doSearch(); }
+  }
+  else if (h === '/fav') { mark('fav'); viewFav(); }
+  else if (h === '/guide') { location.replace('/#howto'); return; }
+  else if (h === '/store') { mark('store'); viewStore(); }
+  else if (h === '/about') { mark('about'); viewAbout(); }
+  else if (h === '/me') { mark('me'); viewMe(); }
+  else if (h === '/login') { mark('me'); viewLogin('login'); }
+  else if (h === '/register') { mark('me'); viewLogin('reg'); }
+  else { location.hash = '#/'; }
+  window.scrollTo({ top: 0 });
+}
+window.addEventListener('hashchange', route);
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') refreshQuota();
+});
+
+function enter() {
+  const had = location.hash;
+  if (!had) {
+    const pid = qs.get('pid') || qs.get('input');
+    location.hash = pid ? '#/p/' + encodeURIComponent(pid) : '#/';
+  }
+  // 改 hash 会触发 hashchange 再进一次 route，这里不要再画一遍
+  if (location.hash === had) route();
+}
+enter();
+bootConfig().then(() => {
+  tgWebAppLogin();
+  const fabTg = $('#fabTg');
+  if (fabTg) fabTg.onclick = openTgBind;
+  const tgBindClose = $('#tgBindClose');
+  if (tgBindClose) tgBindClose.onclick = closeTgBind;
+  const tgBindGate = $('#tgBindGate');
+  if (tgBindGate) tgBindGate.onclick = (e) => { if (e.target === tgBindGate) closeTgBind(); };
+});
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8b5d353c17f444ceb02397ed16e20a44","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
